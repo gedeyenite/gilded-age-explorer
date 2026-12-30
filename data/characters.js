@@ -108,6 +108,11 @@ window.GILDED_AGE_DATA = {
               "target": "larry",
               "type": "Friend / Neighbor",
               "note": "Warm neighbor across the street; Marian frequently visits him and his family despite Agnes's rules."
+            },
+            {
+              "target": "chamberlain",
+              "type": "Friend",
+              "note": "Defies Old New York gossip to befriend the ostracized art collector Mrs. Chamberlain."
             }
           ]
         }
@@ -270,6 +275,16 @@ window.GILDED_AGE_DATA = {
               "note": "Bertha spends all of Season 1 maneuvering to force Mrs. Astor to attend her ball."
             },
             {
+              "target": "anne",
+              "type": "Adversary",
+              "note": "Publicly humiliated by Anne Morris when old money rejects Bertha's charity offer."
+            },
+            {
+              "target": "mamie",
+              "type": "Society Ally",
+              "note": "Finds an amused, influential supporter in the outspoken Mrs. Mamie Fish."
+            },
+            {
               "target": "aurora",
               "type": "Ally",
               "note": "Reluctantly helps Bertha enter high society after George saves Charles Fane."
@@ -333,6 +348,16 @@ window.GILDED_AGE_DATA = {
               "target": "aurora",
               "type": "Lever",
               "note": "Uses financial leverage over Charles Fane to force Aurora to sponsor Bertha."
+            },
+            {
+              "target": "charles",
+              "type": "Financial Rival",
+              "note": "Traps Alderman Charles Fane in a short squeeze, sparing him only on Aurora's compliance."
+            },
+            {
+              "target": "patrick",
+              "type": "Financial Rival",
+              "note": "Refuses mercy after Alderman Patrick Morris betrays him in the railroad vote."
             },
             {
               "target": "watson",
@@ -413,6 +438,11 @@ window.GILDED_AGE_DATA = {
               "target": "larry",
               "type": "Brother",
               "note": "Confides in Larry about her desire for independence."
+            },
+            {
+              "target": "carrie",
+              "type": "Friend",
+              "note": "Bonds with Mrs. Astor's daughter Carrie, whose invitation sparks the Season 1 ball showdown."
             }
           ]
         }
@@ -530,6 +560,11 @@ window.GILDED_AGE_DATA = {
               "note": "Initially refuses to acknowledge Bertha, but is forced to attend Gladys's ball to save her own daughter's debut."
             },
             {
+              "target": "carrie",
+              "type": "Daughter",
+              "note": "Protective of her spirited daughter Carrie, whose social standing Bertha cleverly leverages."
+            },
+            {
               "target": "ward",
               "type": "Confidant",
               "note": "Relies on Ward McAllister to curate society's guest lists."
@@ -575,6 +610,11 @@ window.GILDED_AGE_DATA = {
           "bio": "Agnes's poised, socially connected niece by marriage who balances old-money loyalties with her husband's financial troubles.",
           "relationships": [
             {
+              "target": "charles",
+              "type": "Husband",
+              "note": "Devoted wife who steps in to help Bertha after George nearly ruins Charles."
+            },
+            {
               "target": "agnes",
               "type": "Aunt by Marriage",
               "note": "Closely allied with Agnes, though Agnes is annoyed when Aurora helps Bertha."
@@ -583,6 +623,11 @@ window.GILDED_AGE_DATA = {
               "target": "bertha",
               "type": "Sponsor",
               "note": "Forced to introduce Bertha to society after George Russell rescues her husband financially."
+            },
+            {
+              "target": "anne",
+              "type": "Society Peer",
+              "note": "Close friend in the old-money circle who takes a far softer line toward Bertha than Anne."
             },
             {
               "target": "marian",
@@ -628,6 +673,221 @@ window.GILDED_AGE_DATA = {
               "target": "oscar",
               "type": "Partner",
               "note": "Loves Oscar but worries about his plan to marry an heiress like Gladys."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "charles",
+      "name": "Charles Fane",
+      "actor": "Ward Horton",
+      "household": "society",
+      "initials": "CF",
+      "color": "#6d5280",
+      "seasons": {
+        "1": {
+          "bio": "Handsome, well-connected New York alderman and husband to Aurora Fane. When he joins fellow aldermen in betting against George Russell's railroad bill, he faces total ruin—escaping only when George strikes a social bargain requiring Aurora to champion Bertha.",
+          "relationships": [
+            {
+              "target": "aurora",
+              "type": "Wife",
+              "note": "Relies on Aurora's social grace to save the family after his financial miscalculation."
+            },
+            {
+              "target": "george",
+              "type": "Financial Nemesis",
+              "note": "Outmaneuvered by George in the alderman stock squeeze and forced into a humbling deal."
+            },
+            {
+              "target": "patrick",
+              "type": "Fellow Alderman",
+              "note": "Conspires alongside Patrick Morris against George Russell, with far different fates."
+            },
+            {
+              "target": "bertha",
+              "type": "Social Bargain",
+              "note": "His rescue hinges on Aurora opening society's doors for Bertha."
+            },
+            {
+              "target": "agnes",
+              "type": "Aunt",
+              "note": "Agnes's nephew by marriage and a respected fixture of Old New York."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "anne",
+      "name": "Anne Morris",
+      "actor": "Katie Finneran",
+      "household": "society",
+      "initials": "AM",
+      "color": "#87659c",
+      "seasons": {
+        "1": {
+          "bio": "Fiercely snobbish old-money socialite and wife of Alderman Patrick Morris. She leads the social boycott against Bertha Russell's charity efforts—until her husband's ruin at George Russell's hands shatters her world.",
+          "relationships": [
+            {
+              "target": "patrick",
+              "type": "Husband",
+              "note": "Devastated by Patrick's financial collapse and tragic downfall."
+            },
+            {
+              "target": "bertha",
+              "type": "Bitter Rival",
+              "note": "Publicly snubs Bertha's charity bazaar and later begs Bertha in vain for mercy."
+            },
+            {
+              "target": "george",
+              "type": "Sworn Enemy",
+              "note": "Blames George Russell directly for destroying her family."
+            },
+            {
+              "target": "aurora",
+              "type": "Society Friend",
+              "note": "Old-money confidante who shares her charity committee until the Russells divide them."
+            },
+            {
+              "target": "astor",
+              "type": "Old Guard",
+              "note": "Fierce defender of Mrs. Astor's closed social hierarchy."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "patrick",
+      "name": "Patrick Morris",
+      "actor": "Michel Gill",
+      "household": "society",
+      "initials": "PM",
+      "color": "#584169",
+      "seasons": {
+        "1": {
+          "bio": "Prominent New York alderman and husband to Anne Morris who underestimates George Russell's ruthlessness. After double-crossing George on a crucial railroad vote to short his stock, Patrick loses his entire fortune.",
+          "relationships": [
+            {
+              "target": "anne",
+              "type": "Wife",
+              "note": "Hides the full scale of his reckless stock bet from Anne until it is too late."
+            },
+            {
+              "target": "george",
+              "type": "Ruthless Rival",
+              "note": "Double-crosses George on the alderman vote and is completely ruined in retaliation."
+            },
+            {
+              "target": "charles",
+              "type": "Fellow Alderman",
+              "note": "Allies with Charles Fane in the failed scheme against Russell Industries."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "chamberlain",
+      "name": "Mrs. Sylvia Chamberlain",
+      "actor": "Jeanne Tripplehorn",
+      "household": "society",
+      "initials": "SC",
+      "color": "#694e7a",
+      "seasons": {
+        "1": {
+          "bio": "Wealthy, cultured Fifth Avenue art collector ostracized by Old New York over scandal surrounding her late husband's divorce. Warm and candid, she befriends Marian Brook and quietly offers her parlor as a refuge for Marian and Tom Raikes.",
+          "relationships": [
+            {
+              "target": "marian",
+              "type": "Friend & Confidante",
+              "note": "Welcomes Marian into her remarkable art collection and offers honest counsel."
+            },
+            {
+              "target": "agnes",
+              "type": "Social Outcast",
+              "note": "Agnes forbids Marian from visiting her, enforcing Old New York's strict ban."
+            },
+            {
+              "target": "raikes",
+              "type": "Secret Host",
+              "note": "Allows Marian and Tom Raikes to meet discreetly at her home."
+            },
+            {
+              "target": "bertha",
+              "type": "Kindred Outsider",
+              "note": "Understands better than anyone how cruelly high society treats outsiders."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "carrie",
+      "name": "Carrie Astor",
+      "actor": "Amy Forsyth",
+      "household": "society",
+      "initials": "CA",
+      "color": "#9c7cb3",
+      "seasons": {
+        "1": {
+          "bio": "Mrs. Caroline Astor's spirited, warmhearted daughter who genuinely likes Gladys Russell. When Bertha excludes Carrie from Gladys's quadrille unless Mrs. Astor attends, Carrie becomes the key to Bertha's Season 1 triumph.",
+          "relationships": [
+            {
+              "target": "astor",
+              "type": "Mother",
+              "note": "Loves her mother yet longs to enjoy New York society without endless social warfare."
+            },
+            {
+              "target": "gladys",
+              "type": "Friend",
+              "note": "Enjoys Gladys's company and is eager to dance at the Russells' grand coming-out ball."
+            },
+            {
+              "target": "bertha",
+              "type": "Ball Leverage",
+              "note": "Caught in Bertha's brilliant gambit that forces Mrs. Astor to concede."
+            },
+            {
+              "target": "ward",
+              "type": "Family Confidant",
+              "note": "Looks to Ward McAllister to smooth over society tensions."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mamie",
+      "name": "Mrs. Mamie Fish",
+      "actor": "Ashlie Atkinson",
+      "household": "society",
+      "initials": "MF",
+      "color": "#74558a",
+      "seasons": {
+        "1": {
+          "bio": "Outspoken, sharp-tongued Newport and New York society hostess famous for throwing wildly entertaining parties. Bored by rigid old-money stuffiness, she delights in Bertha Russell's audacity and welcomes the drama she brings.",
+          "relationships": [
+            {
+              "target": "bertha",
+              "type": "Amused Ally",
+              "note": "Enjoys Bertha's ambition and invites the Russells into Newport's liveliest circles."
+            },
+            {
+              "target": "astor",
+              "type": "Society Peer",
+              "note": "Operates within the Four Hundred while teasing Mrs. Astor's strict rules."
+            },
+            {
+              "target": "ward",
+              "type": "Newport Circle",
+              "note": "Trades sharp banter and gossip with Ward McAllister."
+            },
+            {
+              "target": "aurora",
+              "type": "Society Friend",
+              "note": "Frequent hostess in the same Manhattan and Newport drawing rooms."
             }
           ]
         }

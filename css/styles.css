@@ -174,6 +174,62 @@ button {
   color: var(--text-secondary);
 }
 
+/* Header Controls Group (View Switcher + Season Switcher) */
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Device View Switcher (iOS / iPad / Laptop) */
+.view-switcher {
+  display: none; /* Hidden on real phones so iPhone stays uncluttered */
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+}
+
+@media (min-width: 768px) {
+  .view-switcher {
+    display: inline-flex;
+  }
+}
+
+.view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  min-height: 32px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 500;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.view-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.view-btn:hover {
+  color: var(--text-primary);
+}
+
+.view-btn.is-active {
+  background: rgba(212, 175, 55, 0.18);
+  border-color: var(--gold-border-strong);
+  color: var(--gold-bright);
+}
+
 /* Season Switcher */
 .season-switcher {
   display: inline-flex;
@@ -950,52 +1006,44 @@ button {
 }
 
 /* ==========================================================================
-   Desktop Layout (>= 980px): Sticky Side Detail Panel
+   Three-Tier Responsive Views:
+   1. iOS (iPhone): < 768px  (default styles above + bottom sheet)
+   2. iPad (Tablet): 768px – 1179px (split view, touch-friendly sidebar)
+   3. Laptop / Desktop: >= 1180px (expansive grid + wide sticky dossier)
+   Also supports explicit body[data-active-view="ios|ipad|laptop"] switching!
    ========================================================================== */
 
-@media (min-width: 980px) {
-  .mobile-only {
+/* ---- iPad Split View (768px – 1179px OR explicit data-active-view="ipad") ---- */
+@media (min-width: 768px) {
+  body:not([data-active-view="ios"]) .mobile-only {
     display: none !important;
   }
 
-  .controls-bar {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+  body:not([data-active-view="ios"]) .sheet-backdrop,
+  body:not([data-active-view="ios"]) .sheet-handle-bar {
+    display: none !important;
   }
 
-  .search-wrap {
-    width: 280px;
-    flex-shrink: 0;
+  body:not([data-active-view="ios"]) .workspace {
+    grid-template-columns: minmax(0, 1fr) 325px;
+    gap: 20px;
+    padding-top: 18px;
   }
 
-  .filter-pills {
-    flex: 1;
-    justify-content: flex-end;
+  body:not([data-active-view="ios"]) .character-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  body:not([data-active-view="ios"]) .filter-pills {
     flex-wrap: wrap;
     overflow: visible;
   }
 
-  .workspace {
-    grid-template-columns: minmax(0, 1fr) 390px;
-    gap: 28px;
-    padding-top: 22px;
-  }
-
-  .character-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .sheet-backdrop,
-  .sheet-handle-bar {
-    display: none !important;
-  }
-
-  .detail-panel {
+  body:not([data-active-view="ios"]) .detail-panel {
     position: sticky;
-    top: 148px;
-    max-height: calc(100dvh - 168px);
+    top: 164px;
+    max-height: calc(100dvh - 184px);
     transform: none !important;
     border-radius: var(--radius-lg);
     border: 1px solid var(--gold-border);
@@ -1003,42 +1051,42 @@ button {
     padding-bottom: 0;
   }
 
-  .detail-placeholder {
+  body:not([data-active-view="ios"]) .detail-placeholder {
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    padding: 32px 24px;
+    padding: 28px 20px;
   }
 
-  .placeholder-ornament {
+  body:not([data-active-view="ios"]) .placeholder-ornament {
     font-size: 1.5rem;
     color: var(--gold);
     margin-bottom: 10px;
   }
 
-  .detail-placeholder h2 {
+  body:not([data-active-view="ios"]) .detail-placeholder h2 {
     margin: 0 0 8px;
     font-family: var(--font-display);
-    font-size: 1.55rem;
+    font-size: 1.5rem;
     color: var(--gold-bright);
   }
 
-  .detail-placeholder p {
-    margin: 0 0 22px;
-    font-size: 0.88rem;
+  body:not([data-active-view="ios"]) .detail-placeholder p {
+    margin: 0 0 20px;
+    font-size: 0.86rem;
     color: var(--text-secondary);
     line-height: 1.55;
   }
 
-  .legend-block {
+  body:not([data-active-view="ios"]) .legend-block {
     width: 100%;
     text-align: left;
     padding-top: 16px;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
   }
 
-  .legend-block h3 {
+  body:not([data-active-view="ios"]) .legend-block h3 {
     margin: 0 0 10px;
     font-size: 0.72rem;
     text-transform: uppercase;
@@ -1046,7 +1094,7 @@ button {
     color: var(--gold);
   }
 
-  .legend-list {
+  body:not([data-active-view="ios"]) .legend-list {
     list-style: none;
     margin: 0;
     padding: 0;
@@ -1055,7 +1103,7 @@ button {
     gap: 8px;
   }
 
-  .legend-item {
+  body:not([data-active-view="ios"]) .legend-item {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -1063,15 +1111,165 @@ button {
     color: var(--text-secondary);
   }
 
-  .detail-content {
-    padding: 20px 22px 22px;
+  body:not([data-active-view="ios"]) .detail-content {
+    padding: 18px 20px 22px;
   }
 }
 
-@media (min-width: 1240px) {
-  .character-grid {
+/* iPad Landscape (980px – 1179px): 3-col grid + 350px sticky sidebar */
+@media (min-width: 980px) {
+  body:not([data-active-view="ios"]):not([data-preview-frame="ipad"]) .workspace {
+    grid-template-columns: minmax(0, 1fr) 355px;
+    gap: 24px;
+  }
+
+  body:not([data-active-view="ios"]):not([data-preview-frame="ipad"]) .character-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---- Laptop / Desktop View (>= 1180px) ---- */
+@media (min-width: 1180px) {
+  body[data-active-view="laptop"] .header-inner,
+  body[data-active-view="laptop"] .controls-bar,
+  body[data-active-view="laptop"] .network-banner-inner,
+  body[data-active-view="laptop"] .workspace {
+    max-width: 1440px;
+  }
+
+  body[data-active-view="laptop"] .controls-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  body[data-active-view="laptop"] .search-wrap {
+    width: 280px;
+    flex-shrink: 0;
+  }
+
+  body[data-active-view="laptop"] .filter-pills {
+    flex: 1;
+    justify-content: flex-end;
+  }
+
+  body[data-active-view="laptop"] .workspace {
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: 28px;
+    padding-top: 22px;
+  }
+
+  body[data-active-view="laptop"] .character-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+
+  body[data-active-view="laptop"] .detail-panel {
+    top: 142px;
+    max-height: calc(100dvh - 162px);
+  }
+}
+
+@media (min-width: 1540px) {
+  body[data-active-view="laptop"] .character-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   Simulated iOS & iPad Preview Frames (when toggling iOS/iPad from a Laptop)
+   ========================================================================== */
+
+body[data-preview-frame="ios"],
+body[data-preview-frame="ipad"] {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.1), transparent 55%),
+    #08090d;
+  padding: 18px 12px 28px;
+}
+
+body[data-preview-frame="ios"] .app-shell {
+  max-width: 414px;
+  min-height: calc(100dvh - 46px);
+  margin: 0 auto;
+  border-radius: 34px;
+  border: 1px solid var(--gold-border-strong);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72), 0 0 0 6px rgba(255, 255, 255, 0.03);
+  overflow: clip;
+  background: var(--bg-canvas);
+}
+
+body[data-preview-frame="ios"] .app-header {
+  padding-top: 14px;
+}
+
+body[data-preview-frame="ios"] .header-inner {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+body[data-preview-frame="ios"] .header-controls {
+  justify-content: space-between;
+  gap: 6px;
+}
+
+body[data-preview-frame="ios"] .view-btn {
+  padding: 4px 8px;
+  font-size: 0.72rem;
+}
+
+body[data-preview-frame="ios"] .season-btn {
+  padding: 5px 9px;
+  font-size: 0.74rem;
+}
+
+body[data-preview-frame="ios"] .character-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+body[data-preview-frame="ios"] .filter-pills {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+
+body[data-preview-frame="ios"] .detail-panel {
+  max-width: 414px;
+  left: 50%;
+  right: auto;
+  width: calc(100% - 24px);
+  transform: translate(-50%, 105%);
+}
+
+body[data-preview-frame="ios"] .detail-panel.is-open {
+  transform: translate(-50%, 0);
+}
+
+body[data-preview-frame="ipad"] .app-shell {
+  max-width: 848px;
+  min-height: calc(100dvh - 46px);
+  margin: 0 auto;
+  border-radius: 26px;
+  border: 1px solid var(--gold-border-strong);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72), 0 0 0 6px rgba(255, 255, 255, 0.03);
+  overflow: clip;
+  background: var(--bg-canvas);
+}
+
+body[data-preview-frame="ipad"] .workspace {
+  grid-template-columns: minmax(0, 1fr) 318px;
+  gap: 18px;
+}
+
+body[data-preview-frame="ipad"] .character-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+body[data-preview-frame="ipad"] .detail-panel {
+  top: 174px;
+  max-height: calc(100dvh - 208px);
 }
 
 /* ==========================================================================

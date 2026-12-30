@@ -6,7 +6,8 @@
 (function () {
   'use strict';
 
-  const MOBILE_BREAKPOINT = 980;
+  const IOS_MAX_WIDTH = 767;
+  const IPAD_MAX_WIDTH = 1179;
 
   const state = {
     data: null,
@@ -15,6 +16,7 @@
     searchQuery: '',
     selectedId: null,
     sheetOpen: false,
+    viewOverride: null, // null = auto-detect ('ios' | 'ipad' | 'laptop')
     dataSource: 'fallback'
   };
 
@@ -22,6 +24,7 @@
   const dom = {
     seasonSubtitle: document.getElementById('seasonSubtitle'),
     seasonSwitcher: document.getElementById('seasonSwitcher'),
+    viewSwitcher: document.getElementById('viewSwitcher'),
     searchInput: document.getElementById('searchInput'),
     searchClear: document.getElementById('searchClear'),
     householdFilters: document.getElementById('householdFilters'),
@@ -34,10 +37,12 @@
     emptyState: document.getElementById('emptyState'),
     resetFiltersBtn: document.getElementById('resetFiltersBtn'),
     sheetBackdrop: document.getElementById('sheetBackdrop'),
+    sheetHandleBar: document.getElementById('sheetHandleBar'),
     detailPanel: document.getElementById('detailPanel'),
     detailPlaceholder: document.getElementById('detailPlaceholder'),
     detailContent: document.getElementById('detailContent'),
     householdLegend: document.getElementById('householdLegend'),
+    viewModeIndicator: document.getElementById('viewModeIndicator'),
     dataModeIndicator: document.getElementById('dataModeIndicator')
   };
 
@@ -185,8 +190,52 @@
       .replace(/'/g, '&#39;');
   }
 
+  function getNaturalView() {
+    const w = window.innerWidth;
+    if (w <= IOS_MAX_WIDTH) return 'ios';
+    if (w <= IPAD_MAX_WIDTH) return 'ipad';
+    return 'laptop';
+  }
+
+  function getActiveView() {
+    // On actual phones (< 768px), always stay in native iOS view
+    if (window.innerWidth <= IOS_MAX_WIDTH) return 'ios';
+    return state.viewOverride || getNaturalView();
+  }
+
   function isMobileViewport() {
-    return window.innerWidth < MOBILE_BREAKPOINT;
+    return getActiveView() === 'ios';
+  }
+
+  function applyViewportLayout() {
+    const natural = getNaturalView();
+    const active = getActiveView();
+
+    document.body.dataset.activeView = active;
+
+    // Only wrap in a simulated device frame when viewing a smaller form factor on a larger screen
+    const shouldFrame =
+      (active === 'ios' && natural !== 'ios') ||
+      (active === 'ipad' && natural === 'laptop');
+    document.body.dataset.previewFrame = shouldFrame ? active : 'none';
+
+    if (dom.viewSwitcher) {
+      dom.viewSwitcher.querySelectorAll('.view-btn').forEach((btn) => {
+        const isCurrent = btn.dataset.view === active;
+        btn.classList.toggle('is-active', isCurrent);
+        btn.setAttribute('aria-pressed', String(isCurrent));
+      });
+    }
+
+    if (dom.viewModeIndicator) {
+      const labels = { ios: 'iOS View', ipad: 'iPad View', laptop: 'Laptop View' };
+      dom.viewModeIndicator.textContent = labels[active] || 'Responsive View';
+    }
+
+    // Close mobile sheet cleanly when switching into iPad or Laptop split-view
+    if (active !== 'ios' && state.sheetOpen) {
+      closeSheet();
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -715,8 +764,54 @@
     dom.reopenDetailBtn.addEventListener('click', openSheet);
     dom.sheetBackdrop.addEventListener('click', closeSheet);
 
+    // Swipe-down gesture on iOS bottom sheet handle bar for native-like dismissal
+    if (dom.sheetHandleBar) {
+      let touchStartY = null;
+      dom.sheetHandleBar.addEventListener(
+        'touchstart',
+        (event) => {
+          touchStartY = event.touches[0].clientY;
+        },
+        { passive: true }
+      );
+      dom.sheetHandleBar.addEventListener(
+        'touchend',
+        (event) => {
+          if (touchStartY === null) return;
+          const deltaY = event.changedTouches[0].clientY - touchStartY;
+          touchStartY = null;
+          if (deltaY > 40 && state.sheetOpen) {
+            closeSheet();
+          }
+        },
+        { passive: true }
+      );
+    }
+
+    // Device View Switcher (iOS / iPad / Laptop)
+    if (dom.viewSwitcher) {
+      dom.viewSwitcher.querySelectorAll('.view-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetView = btn.dataset.view;
+          const natural = getNaturalView();
+          state.viewOverride = targetView === natural ? null : targetView;
+          applyViewportLayout();
+          // Ensure split-view (iPad/Laptop) has a character displayed if nothing is selected
+          if (targetView !== 'ios' && !state.selectedId && state.data) {
+            const defaultCharId = state.data.meta && state.data.meta.defaultCharacter;
+            if (defaultCharId && getSeasonEntry(getCharacterById(defaultCharId))) {
+              selectCharacter(defaultCharId, { toggleIfSame: false, openDrawer: false });
+            }
+          }
+        });
+      });
+    }
+
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
+      if (event.key === '/' && document.activeElement !== dom.searchInput) {
+        event.preventDefault();
+        dom.searchInput.focus();
+      } else if (event.key === 'Escape') {
         if (state.sheetOpen) {
           closeSheet();
         } else if (state.selectedId) {
@@ -726,9 +821,7 @@
     });
 
     window.addEventListener('resize', () => {
-      if (!isMobileViewport() && state.sheetOpen) {
-        closeSheet();
-      }
+      applyViewportLayout();
     });
   }
 
@@ -736,6 +829,7 @@
      Bootstrap
      ------------------------------------------------------------------------ */
   async function init() {
+    applyViewportLayout();
     bindEvents();
 
     try {

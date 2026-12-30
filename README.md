@@ -4,7 +4,7 @@ A lightweight, zero-build, mobile-first companion web app for HBO's *The Gilded 
 
 ## Features
 
-- **Dark Mode & Antique Gold Design:** Tailored for comfortable evening viewing alongside episodes.
+- **Dedicated iOS, iPad & Laptop Views:** Automatically adapts across iPhone (`< 768px`, 2-column grid + swipe-to-dismiss bottom sheet), iPad (`768px–1179px`, split-view grid + sticky sidebar), and Laptop/Desktop (`>= 1180px`, 4-column grid + wide dossier), plus an interactive **iOS · iPad · Laptop** view switcher on tablets and laptops.
 - **Season Switcher:** Defaults to Season 1 with Season 2 stubbed and ready—add future season entries directly in JSON without editing HTML or JS.
 - **Household Filter Pills & Search:** Filter across all 6 households (`Van Rhijn / Brook`, `Van Rhijn Staff`, `The Russells`, `Russell Staff`, `The Scotts`, `High Society`) or search by character name, actor, role, or bio.
 - **Interactive Relationship Network:** Tap any character to read their season dossier and highlight all directly connected characters across the grid while dimming unrelated cards. Tap any linked character to jump right to their profile.
@@ -67,13 +67,13 @@ Drop square or portrait `.png` files into the `images/` folder named after each 
 images/{id}.png
 ```
 
-### Character ID Reference (All 26 Season 1 Portraits Installed)
+### Character ID Reference (32 Season 1 Characters)
 - **Van Rhijn / Brook (`van-rhijn`):** `marian`, `agnes`, `ada`, `oscar`
 - **Van Rhijn Staff (`van-rhijn-staff`):** `bannister`, `armstrong`, `bauer`, `bridget`, `jack`
 - **The Russells (`russell`):** `bertha`, `george`, `larry`, `gladys`
 - **Russell Staff (`russell-staff`):** `turner`, `church`, `bruce`, `watson`, **`bordens`** *(Chef Baudin / Borden → `images/bordens.png`)*
 - **The Scotts (`scott`):** `peggy`, `arthur`, `dorothy`
-- **High Society (`society`):** `astor`, `ward`, `aurora`, `raikes`, `john`
+- **High Society (`society`):** `astor`, `ward`, `aurora`, `raikes`, `john`, `charles` *(Charles Fane)*, `anne` *(Anne Morris)*, `patrick` *(Patrick Morris)*, `chamberlain` *(Mrs. Sylvia Chamberlain)*, `carrie` *(Carrie Astor)*, `mamie` *(Mrs. Mamie Fish)*
 
 Any character without a matching `.png` automatically displays their colored monogram initials.
 
