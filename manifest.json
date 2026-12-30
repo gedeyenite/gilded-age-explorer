@@ -1,0 +1,25 @@
+{
+  "name": "The Gilded Age Explorer",
+  "short_name": "Gilded Age",
+  "description": "Interactive character and household relationship guide for HBO's The Gilded Age.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0d0c10",
+  "theme_color": "#0d0c10",
+  "icons": [
+    {
+      "src": "images/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

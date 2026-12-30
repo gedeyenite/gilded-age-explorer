@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>The Gilded Age Explorer</title>
+  <meta name="description" content="Interactive character, household, and relationship guide for HBO's The Gilded Age.">
+
+  <!-- iOS Safari / Add to Home Screen Web App Meta -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Gilded Age">
+  <meta name="theme-color" content="#0d0c10">
+  <meta name="format-detection" content="telephone=no">
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="images/app-icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+
+  <!-- Elegant Editorial Typography (with graceful system fallbacks offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-crest" aria-hidden="true">GA</div>
+          <div class="brand-copy">
+            <h1 class="brand-title">The Gilded Age</h1>
+            <p class="brand-subtitle" id="seasonSubtitle">Season 1 · New York, 1882</p>
+          </div>
+        </div>
+
+        <!-- Season Switcher -->
+        <nav class="season-switcher" id="seasonSwitcher" aria-label="Season selector"></nav>
+      </div>
+
+      <!-- Search + Household Filter Controls -->
+      <div class="controls-bar">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search characters, actors, or roles…"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+            aria-label="Search characters"
+          >
+          <button type="button" id="searchClear" class="search-clear" aria-label="Clear search" hidden>&times;</button>
+        </div>
+
+        <div class="filter-pills" id="householdFilters" role="tablist" aria-label="Filter by household"></div>
+      </div>
+    </header>
+
+    <!-- Active Selection / Relationship Network Banner -->
+    <div class="network-banner" id="networkBanner" hidden>
+      <div class="network-banner-inner">
+        <span class="network-banner-text" id="networkBannerText"></span>
+        <div class="network-banner-actions">
+          <button type="button" class="btn-ghost btn-sm mobile-only" id="reopenDetailBtn">View Bio</button>
+          <button type="button" class="btn-gold-outline btn-sm" id="clearSelectionBtn">Clear Network</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Workspace: Character Grid + Sticky Detail Panel (Desktop) / Bottom Sheet (Mobile) -->
+    <main class="workspace">
+      <section class="grid-section" aria-label="Characters">
+        <div class="grid-meta">
+          <span class="character-count" id="characterCount">Loading cast…</span>
+          <span class="grid-hint">Tap a portrait to inspect &amp; highlight connections</span>
+        </div>
+
+        <div class="character-grid" id="characterGrid" role="list"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <p class="empty-title">No matching characters</p>
+          <p class="empty-copy">Try another search term or switch back to all households.</p>
+          <button type="button" class="btn-gold-outline" id="resetFiltersBtn">Reset Filters</button>
+        </div>
+      </section>
+
+      <!-- Mobile Sheet Backdrop -->
+      <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+
+      <!-- Character Detail Panel (Sticky Sidebar on Desktop / Slide-up Sheet on Mobile) -->
+      <aside class="detail-panel" id="detailPanel" aria-label="Character details" aria-live="polite">
+        <div class="sheet-handle-bar" id="sheetHandleBar" aria-hidden="true">
+          <span class="sheet-handle"></span>
+        </div>
+
+        <!-- Empty State (Desktop when no character selected) -->
+        <div class="detail-placeholder" id="detailPlaceholder">
+          <div class="placeholder-ornament" aria-hidden="true">✦</div>
+          <h2>Select a Character</h2>
+          <p>
+            Choose anyone from New York society or below stairs to read their dossier and illuminate their web of alliances, rivalries, and family ties.
+          </p>
+          <div class="legend-block">
+            <h3>Households</h3>
+            <ul class="legend-list" id="householdLegend"></ul>
+          </div>
+        </div>
+
+        <!-- Populated Character Dossier -->
+        <div class="detail-content" id="detailContent" hidden></div>
+      </aside>
+    </main>
+
+    <footer class="app-footer">
+      <span>The Gilded Age Explorer</span>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <span id="dataModeIndicator">Static Companion Guide</span>
+    </footer>
+  </div>
+
+  <!-- Zero-CORS local file:// data fallback (canonical source: data/characters.json) -->
+  <script src="data/characters.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
