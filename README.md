@@ -61,11 +61,20 @@ Then open [http://localhost:8000](http://localhost:8000).
 
 ## Adding Character Portraits (`.png`)
 
-Drop square or portrait `.png` files into the `images/` folder named after each character's `id`:
+All **32 Season 1 characters** already have portraits installed in `images/`. For future seasons or replacements, you have two super easy options:
 
-```text
-images/{id}.png
+### Option A: One-Command Helper Script (Auto-Crops & Converts to PNG)
+```bash
+# From any local photo (JPG, PNG, WEBP, HEIC):
+python3 scripts/add-headshot.py dashiell ~/Downloads/dashiell.jpg --push
+
+# Or pull directly from The Gilded Age Wiki by character name:
+python3 scripts/add-headshot.py dashiell --wiki "Dashiell Montgomery" --push
 ```
+Adding `--push` commits and pushes to GitHub, which triggers an automatic Vercel deploy (~15 seconds).
+
+### Option B: Manual Drop-In
+Drop any square `.png` into `images/{id}.png` and run `git add images/ && git commit -m "feat: add portrait" && git push`.
 
 ### Character ID Reference (32 Season 1 Characters)
 - **Van Rhijn / Brook (`van-rhijn`):** `marian`, `agnes`, `ada`, `oscar`
@@ -130,26 +139,13 @@ Any character without a matching `.png` automatically displays their colored mon
 
 ---
 
-## Deploying to GitHub Pages
+## Live Hosting (Vercel Auto-Deploy)
 
-1. **Create a new GitHub repository** (e.g., `gilded-age-explorer`) at [github.com/new](https://github.com/new) — leave it empty (do **not** initialize with a README or `.gitignore`).
-2. **Connect and push your local repo:**
-   ```bash
-   cd /Users/stephenmurphy/.gemini/antigravity/scratch/gilded-age-explorer
-   git remote add origin https://github.com/<YOUR-USERNAME>/gilded-age-explorer.git
-   git push -u origin main
-   ```
-3. **Enable GitHub Pages:**
-   - Open your repository on GitHub → **Settings** → **Pages**.
-   - Under **Build and deployment → Source**, choose **Deploy from a branch**.
-   - Select Branch: **`main`**, Folder: **`/ (root)`**, then click **Save**.
-4. Wait ~1–2 minutes for GitHub to publish your site at:
-   ```text
-   https://<YOUR-USERNAME>.github.io/gilded-age-explorer/
-   ```
+- **Live URL (no login required):** https://gilded-age-explorer.vercel.app/
+- Connected directly to `gedeyenite/gilded-age-explorer` (`main` branch). Any `git push` updates the live site automatically in ~15 seconds.
 
-### Installing on iPhone (Safari → Add to Home Screen)
-1. Open the GitHub Pages URL in **Safari** on iPhone.
+### Installing on iPhone & iPad (Safari → Add to Home Screen)
+1. Open **https://gilded-age-explorer.vercel.app/** in **Safari** on iPhone or iPad.
 2. Tap the **Share** button (square with upward arrow).
 3. Scroll down and tap **Add to Home Screen**.
 4. Tap **Add** — it will appear with the custom gold `GA` app icon and launch full-screen without Safari's address bar.
