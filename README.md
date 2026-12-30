@@ -67,13 +67,13 @@ Drop square or portrait `.png` files into the `images/` folder named after each 
 images/{id}.png
 ```
 
-### Character ID Reference
+### Character ID Reference (All 26 Season 1 Portraits Installed)
 - **Van Rhijn / Brook (`van-rhijn`):** `marian`, `agnes`, `ada`, `oscar`
 - **Van Rhijn Staff (`van-rhijn-staff`):** `bannister`, `armstrong`, `bauer`, `bridget`, `jack`
 - **The Russells (`russell`):** `bertha`, `george`, `larry`, `gladys`
 - **Russell Staff (`russell-staff`):** `turner`, `church`, `bruce`, `watson`, **`bordens`** *(Chef Baudin / Borden → `images/bordens.png`)*
 - **The Scotts (`scott`):** `peggy`, `arthur`, `dorothy`
-- **High Society (`society`):** `astor`, `mcallister`, `aurora`, `raikes`, `adams`
+- **High Society (`society`):** `astor`, `ward`, `aurora`, `raikes`, `john`
 
 Any character without a matching `.png` automatically displays their colored monogram initials.
 

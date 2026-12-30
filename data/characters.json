@@ -2,18 +2,19 @@
   "meta": {
     "title": "The Gilded Age Explorer",
     "defaultSeason": "1",
+    "defaultCharacter": "marian",
     "seasons": [
       {
         "id": "1",
         "label": "Season 1",
-        "subtitle": "Season 1 · New York, 1882",
+        "subtitle": "Season 1 · Interactive Family & Relationship Explorer",
         "year": "1882",
         "available": true
       },
       {
         "id": "2",
         "label": "Season 2",
-        "subtitle": "Season 2 · The Opera War, 1883",
+        "subtitle": "Season 2 · The Opera War",
         "year": "1883",
         "available": false
       }
@@ -24,65 +25,68 @@
       "id": "van-rhijn",
       "label": "Van Rhijn / Brook",
       "shortLabel": "Van Rhijn / Brook",
-      "color": "#a78bfa",
-      "bg": "rgba(167, 139, 250, 0.16)"
+      "color": "#4a6fa5",
+      "accent": "#7aa2dc",
+      "bg": "rgba(74, 111, 165, 0.24)"
     },
     {
       "id": "van-rhijn-staff",
       "label": "Van Rhijn Staff",
       "shortLabel": "Van Rhijn Staff",
-      "color": "#7dd3fc",
-      "bg": "rgba(125, 211, 252, 0.15)"
+      "color": "#3a526b",
+      "accent": "#7395b8",
+      "bg": "rgba(58, 82, 107, 0.28)"
     },
     {
       "id": "russell",
       "label": "The Russells",
       "shortLabel": "The Russells",
-      "color": "#eab308",
-      "bg": "rgba(234, 179, 8, 0.16)"
+      "color": "#9e3a3a",
+      "accent": "#d96b6b",
+      "bg": "rgba(158, 58, 58, 0.26)"
     },
     {
       "id": "russell-staff",
       "label": "Russell Staff",
       "shortLabel": "Russell Staff",
-      "color": "#fb923c",
-      "bg": "rgba(251, 146, 60, 0.16)"
+      "color": "#733e3e",
+      "accent": "#b87474",
+      "bg": "rgba(115, 62, 62, 0.28)"
     },
     {
       "id": "scott",
       "label": "The Scotts",
       "shortLabel": "The Scotts",
-      "color": "#34d399",
-      "bg": "rgba(52, 211, 153, 0.15)"
+      "color": "#3d7a5a",
+      "accent": "#69b88e",
+      "bg": "rgba(61, 122, 90, 0.25)"
     },
     {
       "id": "society",
       "label": "High Society",
       "shortLabel": "High Society",
-      "color": "#fb7185",
-      "bg": "rgba(251, 113, 133, 0.16)"
+      "color": "#7b5e8d",
+      "accent": "#b191c7",
+      "bg": "rgba(123, 94, 141, 0.26)"
     }
   ],
   "characters": [
     {
       "id": "marian",
       "name": "Marian Brook",
-      "initials": "MB",
       "actor": "Louisa Jacobson",
       "household": "van-rhijn",
-      "role": "Agnes & Ada's Niece",
+      "initials": "MB",
+      "color": "#4a6fa5",
       "seasons": {
         "1": {
-          "status": "Arrives penniless from Doylestown, Pennsylvania",
-          "bio": "After her father's death leaves her without an inheritance, spirited young Marian Brook moves to New York City to live with her wealthy, traditionalist aunts on East 61st Street. Curious and independent, she quietly defies Old New York rules by befriending Peggy Scott and visiting the newly arrived Russells across the street.",
+          "bio": "Orphaned daughter of a Union general who leaves Doylestown, PA with no money and moves in with her wealthy, traditional aunts on East 61st Street in New York.",
           "relationships": [
-            { "target": "agnes", "type": "Aunt", "note": "Relies on Agnes's hospitality while frequently clashing with her rigid social rules." },
-            { "target": "ada", "type": "Aunt", "note": "Warm confidante who softens Agnes's strictness." },
-            { "target": "oscar", "type": "Cousin", "note": "Worldly cousin who gives Marian candid advice about New York society." },
-            { "target": "peggy", "type": "Close Friend", "note": "Met on the train to New York; Marian brings Peggy into the Van Rhijn household." },
-            { "target": "raikes", "type": "Suitor", "note": "Her late father's lawyer who follows her to New York with romantic ambitions." },
-            { "target": "larry", "type": "Neighbor & Friend", "note": "Forms an easy, modern friendship with the Russells' son across 61st Street." },
-            { "target": "aurora", "type": "Cousin-in-Law", "note": "Kind social mentor who introduces Marian to New York's polite circles." }
+            { "target": "agnes", "type": "Aunt", "note": "Strict guardian who funds Marian's life in New York and warns her against new money." },
+            { "target": "ada", "type": "Aunt", "note": "Gentle, supportive aunt who acts as Marian's confidante." },
+            { "target": "peggy", "type": "Best Friend", "note": "Meets on the train to NYC; Peggy becomes Marian's closest friend and Agnes's secretary." },
+            { "target": "raikes", "type": "Love Interest", "note": "Her late father's lawyer who courts her in NY before betraying her for a wealthier match." },
+            { "target": "larry", "type": "Friend / Neighbor", "note": "Warm neighbor across the street; Marian frequently visits him and his family despite Agnes's rules." }
           ]
         }
       }
@@ -90,23 +94,23 @@
     {
       "id": "agnes",
       "name": "Agnes van Rhijn",
-      "initials": "AR",
       "actor": "Christine Baranski",
       "household": "van-rhijn",
-      "role": "Old New York Matriarch",
+      "initials": "AV",
+      "color": "#36547e",
       "seasons": {
         "1": {
-          "status": "Fierce defender of Old New York",
-          "bio": "Proud, sharp-tongued, and fiercely protective of Old New York pedigree, Agnes married into the van Rhijn fortune to save her family after her brother squandered their Pennsylvania estate. She views the nouveau riche Russells across the street as an existential threat to proper society.",
+          "bio": "Formidable matron of old Dutch New York society. Fiercely proud of her lineage and deeply suspicious of the 'new money' Russells across the street.",
           "relationships": [
-            { "target": "ada", "type": "Sister", "note": "Supports her unmarried sister while dominating household decisions." },
-            { "target": "marian", "type": "Niece", "note": "Takes Marian in and insists she abide by traditional social boundaries." },
-            { "target": "oscar", "type": "Son", "note": "Her devoted only child, whom she urges to marry an old-money heiress." },
-            { "target": "peggy", "type": "Secretary", "note": "Admires Peggy's intelligence and hires her as personal secretary." },
-            { "target": "bannister", "type": "Butler", "note": "Relies on Bannister to uphold the dignity and order of her house." },
-            { "target": "bertha", "type": "Rival", "note": "Refuses to receive or acknowledge the ambitious new neighbor across 61st Street." },
-            { "target": "astor", "type": "Peer", "note": "Respects Mrs. Astor as the rightful arbiter of New York society." },
-            { "target": "aurora", "type": "Niece by Marriage", "note": "Frequent visitor and source of high-society intelligence." }
+            { "target": "ada", "type": "Sister", "note": "Lives with her; Agnes frequently dominates Ada while deeply protecting her." },
+            { "target": "marian", "type": "Niece", "note": "Takes her in after her brother Henry dies, expecting obedience to old-money rules." },
+            { "target": "oscar", "type": "Son", "note": "Her beloved only child; she hopes he will marry well and uphold the family name." },
+            { "target": "aurora", "type": "Niece by Marriage", "note": "Social ally who tries to bridge the gap between Agnes and the Russells." },
+            { "target": "bertha", "type": "Rival", "note": "Across-the-street neighbor whom Agnes refuses to invite or acknowledge socially." },
+            { "target": "peggy", "type": "Employer", "note": "Hires Peggy as her secretary after seeing her education and poise." },
+            { "target": "bannister", "type": "Butler", "note": "Deeply relies on Bannister's loyalty and old-money discretion." },
+            { "target": "armstrong", "type": "Lady's Maid", "note": "Keeps Armstrong despite her bitterness, valuing her loyalty." },
+            { "target": "bauer", "type": "Cook", "note": "Runs the Van Rhijn kitchen; largely unaware of her gambling troubles." }
           ]
         }
       }
@@ -114,19 +118,17 @@
     {
       "id": "ada",
       "name": "Ada Brook",
-      "initials": "AB",
       "actor": "Cynthia Nixon",
       "household": "van-rhijn",
-      "role": "Agnes's Unmarried Sister",
+      "initials": "AB",
+      "color": "#5c80b3",
       "seasons": {
         "1": {
-          "status": "Compassionate heart of the Van Rhijn home",
-          "bio": "Gentle, observant, and far more empathetic than her elder sister, Ada has lived her adult life dependent on Agnes's generosity. Though she rarely confronts Agnes openly, Ada quietly champions Marian, Peggy, and the household staff.",
+          "bio": "Agnes's unmarried younger sister. Kindhearted, observant, and reliant on Agnes's money, though she quietly champions Marian and Peggy.",
           "relationships": [
-            { "target": "agnes", "type": "Sister", "note": "Lives under Agnes's roof and navigates her sister's formidable temper." },
-            { "target": "marian", "type": "Niece", "note": "Adopts Marian as an ally and encourages her happiness." },
-            { "target": "oscar", "type": "Nephew", "note": "Fond of Oscar, though she senses he keeps parts of his life private." },
-            { "target": "aurora", "type": "Relative", "note": "Shares charitable work and society visits with Aurora." }
+            { "target": "agnes", "type": "Sister", "note": "Lives under Agnes's roof and softens her sister's sharpest judgments." },
+            { "target": "marian", "type": "Niece", "note": "Encourages Marian's independence and watches over her romance with Tom Raikes." },
+            { "target": "oscar", "type": "Nephew", "note": "Fond of him, though wary of his schemes." }
           ]
         }
       }
@@ -134,119 +136,17 @@
     {
       "id": "oscar",
       "name": "Oscar van Rhijn",
-      "initials": "OR",
       "actor": "Blake Ritson",
       "household": "van-rhijn",
-      "role": "Agnes's Son & Banker",
+      "initials": "OV",
+      "color": "#2d4466",
       "seasons": {
         "1": {
-          "status": "Seeking a wealthy bride to secure his future",
-          "bio": "Charming, ambitious, and discreetly leading a private romantic life with John Adams, Oscar works in banking while plotting a strategic marriage to a vast fortune—specifically setting his sights on Gladys Russell despite his mother's horror.",
+          "bio": "Agnes's charming, witty, and secretly gay son who seeks to marry a wealthy heiress to fund a comfortable double life.",
           "relationships": [
-            { "target": "agnes", "type": "Mother", "note": "Loves his mother yet schemes behind her back to court new money." },
-            { "target": "adams", "type": "Secret Partner", "note": "Deep romantic relationship kept hidden from 1882 New York society." },
-            { "target": "gladys", "type": "Target Heiress", "note": "Courts Gladys in secret, hoping to marry into the Russell fortune." },
-            { "target": "turner", "type": "Co-Conspirator", "note": "Strikes a clandestine alliance with Bertha's lady's maid for insider access." },
-            { "target": "marian", "type": "Cousin", "note": "Warns Marian early about the realities of money and marriage in New York." },
-            { "target": "larry", "type": "Acquaintance", "note": "Uses social proximity to Larry to get closer to the Russell household." }
-          ]
-        }
-      }
-    },
-    {
-      "id": "bannister",
-      "name": "Mr. Bannister",
-      "initials": "BN",
-      "actor": "Simon Jones",
-      "household": "van-rhijn-staff",
-      "role": "Van Rhijn Butler",
-      "seasons": {
-        "1": {
-          "status": "Steadfast English butler on East 61st Street",
-          "bio": "Seasoned, proper, and fiercely loyal to the Van Rhijn household, English-born Mr. Bannister oversees the downstairs staff with calm authority—while engaging in a polite yet cutting professional rivalry with Mr. Church across the street.",
-          "relationships": [
-            { "target": "agnes", "type": "Employer", "note": "Serves Agnes with discretion and pride in Old New York standards." },
-            { "target": "church", "type": "Professional Rival", "note": "Spars with the Russell butler over etiquette, service, and English pedigree." },
-            { "target": "armstrong", "type": "Colleague", "note": "Frequently tempers Armstrong's hostility toward Peggy and the junior staff." },
-            { "target": "bauer", "type": "Colleague", "note": "Works closely with the cook to run the downstairs household smoothly." },
-            { "target": "jack", "type": "Mentor", "note": "Guides the ambitious young footman in the fine points of service." }
-          ]
-        }
-      }
-    },
-    {
-      "id": "armstrong",
-      "name": "Mrs. Armstrong",
-      "initials": "AM",
-      "actor": "Debra Monk",
-      "household": "van-rhijn-staff",
-      "role": "Agnes's Lady's Maid",
-      "seasons": {
-        "1": {
-          "status": "Bitter, fiercely protective of her position",
-          "bio": "Sharp-edged and deeply resentful of change, Mrs. Armstrong has served Agnes for years while privately caring for an abusive, bedridden mother. Her jealousy and prejudice make her Peggy Scott's most persistent antagonist below stairs.",
-          "relationships": [
-            { "target": "agnes", "type": "Employer", "note": "Devoted to Agnes, though Agnes eventually sees through her petty schemes." },
-            { "target": "peggy", "type": "Antagonist", "note": "Resents Peggy's presence in the house and tries to undermine her." },
-            { "target": "bannister", "type": "Colleague", "note": "Often checked by Bannister when her temper disrupts the staff." },
-            { "target": "bridget", "type": "Colleague", "note": "Snaps at the younger maids and keeps them on edge." }
-          ]
-        }
-      }
-    },
-    {
-      "id": "bauer",
-      "name": "Mrs. Bauer",
-      "initials": "BA",
-      "actor": "Kristine Nielsen",
-      "household": "van-rhijn-staff",
-      "role": "Van Rhijn Cook",
-      "seasons": {
-        "1": {
-          "status": "Warmhearted cook with a secret debt",
-          "bio": "Kind, motherly, and deeply loved downstairs, German-born Mrs. Bauer runs the Van Rhijn kitchen with generous spirit. Beneath her cheerful demeanor lies a secret gambling debt that puts her savings and peace of mind at risk.",
-          "relationships": [
-            { "target": "bannister", "type": "Colleague", "note": "Trusted partner in keeping the Van Rhijn house running smoothly." },
-            { "target": "bridget", "type": "Mentor", "note": "Looks after Bridget with maternal warmth and practical advice." },
-            { "target": "jack", "type": "Colleague", "note": "Encourages Jack's curiosity and kindness downstairs." }
-          ]
-        }
-      }
-    },
-    {
-      "id": "bridget",
-      "name": "Bridget",
-      "initials": "BR",
-      "actor": "Taylor Richardson",
-      "household": "van-rhijn-staff",
-      "role": "Van Rhijn Housemaid",
-      "seasons": {
-        "1": {
-          "status": "Hardworking young Irish housemaid",
-          "bio": "Earnest and watchful, young Bridget works long hours keeping the Van Rhijn home spotless. Carrying quiet trauma from her past, she struggles to open up even when Jack Trotter offers genuine affection.",
-          "relationships": [
-            { "target": "jack", "type": "Close Friend", "note": "Shares a tender bond with Jack, complicated by painful memories from home." },
-            { "target": "bauer", "type": "Confidante", "note": "Turns to Mrs. Bauer for comfort and steady guidance." },
-            { "target": "armstrong", "type": "Colleague", "note": "Wary of Armstrong's sharp tongue downstairs." }
-          ]
-        }
-      }
-    },
-    {
-      "id": "jack",
-      "name": "Jack Trotter",
-      "initials": "JT",
-      "actor": "Ben Ahlers",
-      "household": "van-rhijn-staff",
-      "role": "Van Rhijn Footman",
-      "seasons": {
-        "1": {
-          "status": "Clever young footman with an inventor's eye",
-          "bio": "Good-natured, observant, and quietly bright, Jack Trotter is the Van Rhijn footman with a knack for mechanical tinkering and clocks. He cares deeply for Bridget and dreams of building something greater than life below stairs.",
-          "relationships": [
-            { "target": "bridget", "type": "Affection", "note": "Patiently tries to win Bridget's trust and care." },
-            { "target": "bannister", "type": "Supervisor", "note": "Learns formal service and household diplomacy from Bannister." },
-            { "target": "bauer", "type": "Colleague", "note": "Fond of Mrs. Bauer and quick to help in the kitchen." }
+            { "target": "agnes", "type": "Mother", "note": "Knows how to flatter and manage his mother." },
+            { "target": "gladys", "type": "Target", "note": "Attempts to court Gladys Russell specifically for the vast Russell fortune." },
+            { "target": "john", "type": "Secret Partner", "note": "His romantic partner; they share a hidden life outside high society." }
           ]
         }
       }
@@ -254,23 +154,24 @@
     {
       "id": "bertha",
       "name": "Bertha Russell",
-      "initials": "BR",
       "actor": "Carrie Coon",
       "household": "russell",
-      "role": "Ambitious New-Money Matriarch",
+      "initials": "BR",
+      "color": "#9e3a3a",
       "seasons": {
         "1": {
-          "status": "Storming the gates of New York's Four Hundred",
-          "bio": "Relentless, visionary, and fiercely devoted to her family's rise, Bertha Russell moves into a palatial Stanford White mansion on East 61st Street determined to conquer New York high society—even if the old guard tries to lock her out.",
+          "bio": "Ambitious, relentless, and fiercely determined to break into New York's old-money inner circle led by Mrs. Astor.",
           "relationships": [
-            { "target": "george", "type": "Husband", "note": "Deeply devoted power couple who back each other's ambitions without hesitation." },
-            { "target": "larry", "type": "Son", "note": "Wants Larry to embrace high society and his father's empire." },
-            { "target": "gladys", "type": "Daughter", "note": "Controls Gladys's debut carefully to leverage maximum social power." },
-            { "target": "agnes", "type": "Rival", "note": "Determined to outlast Agnes's frosty snubs across 61st Street." },
-            { "target": "astor", "type": "Social Everest", "note": "Targets Mrs. Astor's approval as the ultimate prize of society." },
-            { "target": "mcallister", "type": "Tactical Ally", "note": "Cultivates Ward McAllister as her guide into the inner circle." },
-            { "target": "aurora", "type": "Reluctant Ally", "note": "Leverages George's business power to pull Aurora into her corner." },
-            { "target": "turner", "type": "Lady's Maid", "note": "Unaware at first that her ambitious maid is scheming behind her back." }
+            { "target": "george", "type": "Husband", "note": "A true power couple; George backs Bertha's social ambitions with ruthless financial force." },
+            { "target": "gladys", "type": "Daughter", "note": "Controls Gladys's social debut to secure the highest possible aristocratic match." },
+            { "target": "larry", "type": "Son", "note": "Supportive of him, though she expects him to maintain the family's rising prestige." },
+            { "target": "agnes", "type": "Rival", "note": "Neighbor across 61st Street who snubs Bertha's grand mansion and parties." },
+            { "target": "astor", "type": "Social Target", "note": "Bertha spends all of Season 1 maneuvering to force Mrs. Astor to attend her ball." },
+            { "target": "aurora", "type": "Ally", "note": "Reluctantly helps Bertha enter high society after George saves Charles Fane." },
+            { "target": "turner", "type": "Lady's Maid", "note": "Unbeknownst to Bertha, Turner actively tries to seduce George." },
+            { "target": "church", "type": "Butler", "note": "Depends on Church to orchestrate her lavish social events." },
+            { "target": "bruce", "type": "Housekeeper", "note": "Relies on Mrs. Bruce to keep the sprawling Fifth Avenue mansion running." },
+            { "target": "bordens", "type": "Chef", "note": "Rehires him even after learning he isn't French because his culinary skill wins over high society." }
           ]
         }
       }
@@ -278,21 +179,21 @@
     {
       "id": "george",
       "name": "George Russell",
-      "initials": "GR",
       "actor": "Morgan Spector",
       "household": "russell",
-      "role": "Railroad Tycoon",
+      "initials": "GR",
+      "color": "#7a2b2b",
       "seasons": {
         "1": {
-          "status": "Ruthless titan of industry, fiercely loyal husband",
-          "bio": "A self-made robber baron who commands railroads and Wall Street aldermen alike, George Russell is merciless in business yet remarkably tender and steadfast toward Bertha and his children. Anyone who humiliates his wife quickly pays a steep financial price.",
+          "bio": "Ruthless railroad tycoon and robber baron who loves his wife and children deeply while crushing business rivals without mercy.",
           "relationships": [
-            { "target": "bertha", "type": "Wife", "note": "Champions Bertha's social war with bottomless wealth and devotion." },
-            { "target": "larry", "type": "Son", "note": "Hopes Larry will join the railroad empire, though he respects his son's spirit." },
-            { "target": "gladys", "type": "Daughter", "note": "Wants Gladys to marry for love, softly tempering Bertha's stricter control." },
-            { "target": "turner", "type": "Maid's Intrigue", "note": "Rejects Miss Turner's bold seduction attempt with unwavering loyalty to Bertha." },
-            { "target": "watson", "type": "Valet", "note": "Relies on his quiet, capable valet for daily order and discretion." },
-            { "target": "aurora", "type": "Business Leverage", "note": "Uses Charles Fane's alderman crisis to enlist Aurora on Bertha's behalf." }
+            { "target": "bertha", "type": "Wife", "note": "Completely devoted to Bertha and eager to weaponize his wealth for her happiness." },
+            { "target": "larry", "type": "Son", "note": "Initially wants Larry in the railroad business, later respects his wish to study architecture." },
+            { "target": "gladys", "type": "Daughter", "note": "Protective of Gladys; often softens Bertha's strictest rules for her." },
+            { "target": "turner", "type": "Threat", "note": "Firmly rejects Turner's advances in his bedroom, remaining loyal to Bertha." },
+            { "target": "aurora", "type": "Lever", "note": "Uses financial leverage over Charles Fane to force Aurora to sponsor Bertha." },
+            { "target": "watson", "type": "Valet", "note": "Appreciates Watson's refined service and discreet demeanor." },
+            { "target": "church", "type": "Butler", "note": "Trusts Church with the security and smooth running of the mansion." }
           ]
         }
       }
@@ -300,20 +201,18 @@
     {
       "id": "larry",
       "name": "Larry Russell",
-      "initials": "LR",
       "actor": "Harry Richardson",
       "household": "russell",
-      "role": "Harvard Graduate & Aspiring Architect",
+      "initials": "LR",
+      "color": "#b34b4b",
       "seasons": {
         "1": {
-          "status": "Fresh out of Harvard, searching for his own path",
-          "bio": "Charming, open-minded, and far less obsessed with social warfare than his parents, Larry returns from Harvard longing to pursue architecture rather than simply inheriting his father's railroad empire.",
+          "bio": "Harvard-educated son of George and Bertha. Kind, open-minded, and eager to pursue architecture rather than ruthless business.",
           "relationships": [
-            { "target": "george", "type": "Father", "note": "Admires his father while pushing for independence in his career." },
-            { "target": "bertha", "type": "Mother", "note": "Affectionate son who helps ease his mother's social battles." },
-            { "target": "gladys", "type": "Sister", "note": "Protective older brother and Gladys's closest confidant at home." },
-            { "target": "marian", "type": "Neighbor & Friend", "note": "Instant rapport with Marian across East 61st Street." },
-            { "target": "oscar", "type": "Acquaintance", "note": "Friendly with Oscar, unaware of Oscar's real designs on Gladys." }
+            { "target": "george", "type": "Father", "note": "Gains his father's blessing to become an architect." },
+            { "target": "bertha", "type": "Mother", "note": "Often mediates between his mother and sister Gladys." },
+            { "target": "gladys", "type": "Sister", "note": "Close ally who looks out for Gladys's happiness." },
+            { "target": "marian", "type": "Friend / Neighbor", "note": "Shares an immediate warmth and mutual respect with Marian." }
           ]
         }
       }
@@ -321,118 +220,18 @@
     {
       "id": "gladys",
       "name": "Gladys Russell",
-      "initials": "GL",
       "actor": "Taissa Farmiga",
       "household": "russell",
-      "role": "Sheltered Russell Heiress",
+      "initials": "GR",
+      "color": "#c26161",
       "seasons": {
         "1": {
-          "status": "Awaiting her long-delayed society debut",
-          "bio": "Sweet, sheltered, and aching for a taste of freedom, Gladys is kept tightly under her mother's thumb until Bertha decides New York society is finally ready to attend a Russell coming-out ball.",
+          "bio": "Sheltered, sweet-natured daughter of the Russells who longs for freedom and genuine romance rather than a strategic marriage.",
           "relationships": [
-            { "target": "bertha", "type": "Mother", "note": "Chafes against Bertha's strict control over her friends and suitors." },
-            { "target": "george", "type": "Father", "note": "Finds her warmest advocate in her father, who promises she may marry for love." },
-            { "target": "larry", "type": "Brother", "note": "Leans on Larry to escape her mother's watchful eye." },
-            { "target": "oscar", "type": "Secret Suitor", "note": "Flattered by Oscar's attention while unaware of his true motives." },
-            { "target": "astor", "type": "Debut Stakes", "note": "Her coming-out ball becomes the decisive battleground with Mrs. Astor." }
-          ]
-        }
-      }
-    },
-    {
-      "id": "turner",
-      "name": "Miss Turner",
-      "initials": "MT",
-      "actor": "Kelley Curran",
-      "household": "russell-staff",
-      "role": "Bertha's Lady's Maid",
-      "seasons": {
-        "1": {
-          "status": "Scheming to climb far above service",
-          "bio": "Clever, sharp, and burning with resentment toward life below stairs, Miss Turner believes she deserves the wealth and status of her employers. She plays a dangerous game—courting George Russell's eye while selling household secrets to Oscar van Rhijn.",
-          "relationships": [
-            { "target": "bertha", "type": "Employer", "note": "Serves Bertha's wardrobe while secretly despising her rise." },
-            { "target": "george", "type": "Failed Seduction", "note": "Attempts to seduce George, only to be firmly rebuffed." },
-            { "target": "oscar", "type": "Co-Conspirator", "note": "Takes Oscar's bribes in exchange for access to Gladys and Russell secrets." },
-            { "target": "church", "type": "Colleague", "note": "Suspicious of Church's authority and constantly testing boundaries." }
-          ]
-        }
-      }
-    },
-    {
-      "id": "church",
-      "name": "Mr. Church",
-      "initials": "CH",
-      "actor": "Jack Gilpin",
-      "household": "russell-staff",
-      "role": "Russell Butler",
-      "seasons": {
-        "1": {
-          "status": "American butler managing New York's grandest mansion",
-          "bio": "Dignified, fiercely conscientious, and proud of running the vast Russell palace, American-born Mr. Church takes immense care in executing Bertha's extravagant entertaining—even when threatened by English-trained rival Mr. Bannister.",
-          "relationships": [
-            { "target": "bertha", "type": "Employer", "note": "Steadfastly orchestrates Bertha's high-stakes dinners and balls." },
-            { "target": "bannister", "type": "Professional Rival", "note": "Deeply stung when Bannister is briefly brought in to oversee a Russell luncheon." },
-            { "target": "bruce", "type": "Colleague", "note": "Works hand in hand with Mrs. Bruce to maintain order downstairs." },
-            { "target": "bordens", "type": "Colleague", "note": "Partners with the chef to pull off Bertha's showstopping banquets." },
-            { "target": "turner", "type": "Colleague", "note": "Keeps a wary eye on Miss Turner's haughty attitude." }
-          ]
-        }
-      }
-    },
-    {
-      "id": "bruce",
-      "name": "Mrs. Bruce",
-      "initials": "BU",
-      "actor": "Celia Keenan-Bolger",
-      "household": "russell-staff",
-      "role": "Russell Housekeeper",
-      "seasons": {
-        "1": {
-          "status": "Calm, kindhearted housekeeper of 61st Street",
-          "bio": "Composed, empathetic, and endlessly capable, Mrs. Bruce manages the massive Russell household staff with quiet grace. She forms a gentle friendship with Chef Baudin/Borden and shows unexpected kindness to her colleagues.",
-          "relationships": [
-            { "target": "church", "type": "Colleague", "note": "Trusted senior partner overseeing the Russell household." },
-            { "target": "bordens", "type": "Close Friend", "note": "Develops a warm, sympathetic bond with the Russell chef." },
-            { "target": "watson", "type": "Colleague", "note": "Notices Watson's quiet elegance and guarded past." }
-          ]
-        }
-      }
-    },
-    {
-      "id": "watson",
-      "name": "Mr. Watson",
-      "initials": "WT",
-      "actor": "Michael Cerveris",
-      "household": "russell-staff",
-      "role": "George Russell's Valet",
-      "seasons": {
-        "1": {
-          "status": "Refined valet with a mysterious past",
-          "bio": "Impeccably mannered and unusually well-educated for a gentleman's valet, Mr. Watson carries himself with quiet sorrow and closely guards a personal secret connected to New York's upper crust.",
-          "relationships": [
-            { "target": "george", "type": "Employer", "note": "Serves George Russell with calm professionalism and complete discretion." },
-            { "target": "church", "type": "Colleague", "note": "Respected downstairs for his poise and reserve." },
-            { "target": "bruce", "type": "Colleague", "note": "Quietly appreciated by Mrs. Bruce." }
-          ]
-        }
-      }
-    },
-    {
-      "id": "bordens",
-      "name": "Chef Baudin / Borden",
-      "initials": "CB",
-      "actor": "Douglas Sills",
-      "household": "russell-staff",
-      "role": "Russell Head Chef",
-      "seasons": {
-        "1": {
-          "status": "Master chef hiding an American identity",
-          "bio": "Hired as the prestigious 'French' chef Monsieur Baudin to burnish Bertha's society credentials, Josh Borden is actually a gifted American from Wichita who trained in Paris—forced to adopt a French persona because New York society wouldn't pay top dollar for an American chef.",
-          "relationships": [
-            { "target": "bertha", "type": "Employer", "note": "Delivers dazzling French cuisine crucial to Bertha's social ascent." },
-            { "target": "bruce", "type": "Close Friend", "note": "Finds genuine warmth and understanding in Mrs. Bruce." },
-            { "target": "church", "type": "Colleague", "note": "Coordinates every grand Russell dinner with Mr. Church." }
+            { "target": "bertha", "type": "Mother", "note": "Frequently clashes with Bertha over when she can officially 'come out' into society." },
+            { "target": "george", "type": "Father", "note": "Turns to her father when Bertha is too controlling." },
+            { "target": "oscar", "type": "Suitor", "note": "Flattered by Oscar's charm, unaware he only wants her fortune." },
+            { "target": "larry", "type": "Brother", "note": "Confides in Larry about her desire for independence." }
           ]
         }
       }
@@ -440,20 +239,20 @@
     {
       "id": "peggy",
       "name": "Peggy Scott",
-      "initials": "PS",
       "actor": "Denée Benton",
       "household": "scott",
-      "role": "Aspiring Writer & Agnes's Secretary",
+      "initials": "PS",
+      "color": "#3d7a5a",
       "seasons": {
         "1": {
-          "status": "Forging an independent literary career in Manhattan",
-          "bio": "Brilliant, determined, and educated at the Institute for Colored Youth, Peggy Scott returns to New York determined to become a published writer. Working as Agnes van Rhijn's secretary while writing for the New York Globe, she navigates both racism and a painful family rift in Brooklyn.",
+          "bio": "Bright, ambitious aspiring writer and journalist from a prosperous Black family in Brooklyn. Works as Agnes's secretary while pursuing publication.",
           "relationships": [
-            { "target": "marian", "type": "Close Friend", "note": "Loyal friend since their train journey to New York." },
-            { "target": "agnes", "type": "Employer", "note": "Earns Agnes's genuine respect as her capable personal secretary." },
-            { "target": "arthur", "type": "Father", "note": "Deeply strained by Arthur's fierce control and a devastating past betrayal." },
-            { "target": "dorothy", "type": "Mother", "note": "Loves her mother deeply while longing for Dorothy to stand up to Arthur." },
-            { "target": "armstrong", "type": "Antagonist", "note": "Handles Armstrong's hostility with dignity and steel." }
+            { "target": "marian", "type": "Best Friend", "note": "Meets Marian on the train from PA and helps her find her footing in New York." },
+            { "target": "agnes", "type": "Employer", "note": "Respected by Agnes for her sharp mind and impeccable work." },
+            { "target": "arthur", "type": "Father", "note": "Strained relationship after Arthur secretly forced her past marriage to be annulled." },
+            { "target": "dorothy", "type": "Mother", "note": "Supportive mother who helps Peggy discover the truth about her infant son." },
+            { "target": "armstrong", "type": "Antagonist", "note": "Faces constant hostility and racism from Agnes's lady's maid." },
+            { "target": "jack", "type": "Friend", "note": "One of the warmest members of the Van Rhijn downstairs staff toward her." }
           ]
         }
       }
@@ -461,17 +260,16 @@
     {
       "id": "arthur",
       "name": "Arthur Scott",
-      "initials": "AS",
       "actor": "John Douglas Thompson",
       "household": "scott",
-      "role": "Successful Brooklyn Pharmacist",
+      "initials": "AS",
+      "color": "#2b5941",
       "seasons": {
         "1": {
-          "status": "Self-made patriarch protecting his family",
-          "bio": "Born into slavery and now the proud owner of a thriving Brooklyn pharmacy, Arthur Scott built his family's prominence through sheer grit. His fierce determination to shield Peggy from hardship makes him rigid—and drives a painful wedge between father and daughter.",
+          "bio": "Self-made, wealthy pharmacist in Brooklyn. Proud and stubborn, he wants Peggy to join the family business rather than write.",
           "relationships": [
-            { "target": "peggy", "type": "Daughter", "note": "Loves Peggy fiercely, yet his drastic past interference broke her trust." },
-            { "target": "dorothy", "type": "Wife", "note": "Devoted husband who relies on Dorothy to bridge the divide with Peggy." }
+            { "target": "peggy", "type": "Daughter", "note": "Hid the truth that Peggy's baby survived and was adopted, causing a major rift in Season 1." },
+            { "target": "dorothy", "type": "Wife", "note": "Often disagrees with Dorothy over how strictly he handles Peggy." }
           ]
         }
       }
@@ -479,17 +277,16 @@
     {
       "id": "dorothy",
       "name": "Dorothy Scott",
-      "initials": "DS",
       "actor": "Audra McDonald",
       "household": "scott",
-      "role": "Brooklyn Matriarch & Peggy's Mother",
+      "initials": "DS",
+      "color": "#4d916d",
       "seasons": {
         "1": {
-          "status": "Graceful mediator between husband and daughter",
-          "bio": "Poised, deeply compassionate, and active in Brooklyn's elite Black community, Dorothy Scott aches to heal the rift between her headstrong daughter and proud husband—and ultimately discovers her own courage to tell Peggy the truth.",
+          "bio": "Graceful, empathetic wife of Arthur and devoted mother to Peggy who strives to keep peace between them.",
           "relationships": [
-            { "target": "peggy", "type": "Daughter", "note": "Quietly champions Peggy's writing dreams and fights to keep her close." },
-            { "target": "arthur", "type": "Husband", "note": "Stands beside Arthur while quietly challenging his hardest decisions." }
+            { "target": "peggy", "type": "Daughter", "note": "Stands by Peggy when Arthur's secret comes to light." },
+            { "target": "arthur", "type": "Husband", "note": "Works to soften Arthur's pride and protect their family bond." }
           ]
         }
       }
@@ -497,38 +294,33 @@
     {
       "id": "astor",
       "name": "Mrs. Caroline Astor",
-      "initials": "CA",
       "actor": "Donna Murphy",
       "household": "society",
-      "role": "Queen of New York's Four Hundred",
+      "initials": "CA",
+      "color": "#7b5e8d",
       "seasons": {
         "1": {
-          "status": "Supreme gatekeeper of Gilded Age high society",
-          "bio": "Regal, strategic, and accustomed to absolute social authority, Mrs. Astor decides who belongs in New York's elite 'Four Hundred'—and who remains locked outside. Her resistance to Bertha Russell defines the social war of 1882.",
+          "bio": "The undisputed gatekeeper of New York's 'Four Hundred.' Her attendance makes or breaks any social event.",
           "relationships": [
-            { "target": "mcallister", "type": "Chief Confidant", "note": "Relies on Ward McAllister to curate guest lists and manage society's rules." },
-            { "target": "bertha", "type": "Chief Challenger", "note": "Snubs Bertha until Bertha forces a dramatic reckoning over Gladys's ball." },
-            { "target": "agnes", "type": "Old Guard Ally", "note": "Shares Agnes's belief in bloodlines, decorum, and old-money order." },
-            { "target": "gladys", "type": "Ball Showdown", "note": "Her attendance at Gladys's ball becomes the ultimate verdict on the Russells." }
+            { "target": "bertha", "type": "Social Rival", "note": "Initially refuses to acknowledge Bertha, but is forced to attend Gladys's ball to save her own daughter's debut." },
+            { "target": "ward", "type": "Confidant", "note": "Relies on Ward McAllister to curate society's guest lists." }
           ]
         }
       }
     },
     {
-      "id": "mcallister",
+      "id": "ward",
       "name": "Ward McAllister",
-      "initials": "WM",
       "actor": "Nathan Lane",
       "household": "society",
-      "role": "Arbiter of High Society",
+      "initials": "WM",
+      "color": "#604870",
       "seasons": {
         "1": {
-          "status": "Mrs. Astor's right-hand man & society strategist",
-          "bio": "Flamboyant, Southern-born, and steeped in every nuance of dining and etiquette, Ward McAllister is the mastermind behind Mrs. Astor's 'Four Hundred.' Intrigued by Bertha's audacity and limitless budget, he cautiously coaches her on how to play the game.",
+          "bio": "Flamboyant arbiter of society etiquette and Mrs. Astor's right-hand man, who secretly warms to Bertha's ambition.",
           "relationships": [
-            { "target": "astor", "type": "Patron & Ally", "note": "Serves as Mrs. Astor's trusted social lieutenant and gatekeeper." },
-            { "target": "bertha", "type": "Society Coach", "note": "Advises Bertha on how to win over Old New York—so long as she respects the rules." },
-            { "target": "aurora", "type": "Social Circle", "note": "Frequent guest in the same elite Manhattan and Newport drawing rooms." }
+            { "target": "astor", "type": "Ally", "note": "Advises Mrs. Astor on social rules and the Four Hundred." },
+            { "target": "bertha", "type": "Protégée", "note": "Helps coach Bertha on hosting a grand luncheon and navigating high society." }
           ]
         }
       }
@@ -536,20 +328,17 @@
     {
       "id": "aurora",
       "name": "Aurora Fane",
-      "initials": "AF",
       "actor": "Kelli O'Hara",
       "household": "society",
-      "role": "Old New York Socialite",
+      "initials": "AF",
+      "color": "#9273a6",
       "seasons": {
         "1": {
-          "status": "Gracious bridge between old money and the Russells",
-          "bio": "Warm, stylish, and well-connected, Aurora Fane is Agnes's niece by marriage and a beloved fixture of New York society. After George Russell cornered her husband Charles in an alderman scheme, Aurora becomes Bertha's reluctant yet gracious gateway into polite society.",
+          "bio": "Agnes's poised, socially connected niece by marriage who balances old-money loyalties with her husband's financial troubles.",
           "relationships": [
-            { "target": "agnes", "type": "Aunt by Marriage", "note": "Close family tie, though Agnes disapproves when Aurora assists Bertha." },
-            { "target": "marian", "type": "Mentor & Cousin", "note": "Takes Marian under her wing for dances, teas, and Newport visits." },
-            { "target": "bertha", "type": "Reluctant Ally", "note": "Initially forced into helping Bertha, yet grows genuinely impressed by her." },
-            { "target": "george", "type": "Business Pressure", "note": "George's financial leverage over her husband alters her social loyalties." },
-            { "target": "raikes", "type": "Social Sponsor", "note": "Notices Tom Raikes's rapid social climbing alongside Marian." }
+            { "target": "agnes", "type": "Aunt by Marriage", "note": "Closely allied with Agnes, though Agnes is annoyed when Aurora helps Bertha." },
+            { "target": "bertha", "type": "Sponsor", "note": "Forced to introduce Bertha to society after George Russell rescues her husband financially." },
+            { "target": "marian", "type": "Cousin / Friend", "note": "Friendly mentor to Marian in New York society." }
           ]
         }
       }
@@ -557,36 +346,226 @@
     {
       "id": "raikes",
       "name": "Tom Raikes",
-      "initials": "TR",
       "actor": "Thomas Cocquerel",
       "household": "society",
-      "role": "Ambitious Young Lawyer",
+      "initials": "TR",
+      "color": "#52435c",
       "seasons": {
         "1": {
-          "status": "Doylestown lawyer climbing rapidly in New York",
-          "bio": "Charming, handsome, and intensely eager to ascend into New York's elite, Tom Raikes settles Marian's late father's estate in Pennsylvania and follows her to Manhattan—where his affection for Marian begins competing with his hunger for a wealthy match.",
+          "bio": "Small-town lawyer from Doylestown who moves to New York, pursues Marian, and climbs the social ladder.",
           "relationships": [
-            { "target": "marian", "type": "Romantic Interest", "note": "Pursues Marian while growing increasingly dazzled by New York wealth." },
-            { "target": "agnes", "type": "Skeptical Matriarch", "note": "Agnes immediately distrusts him as an opportunistic fortune-hunter." },
-            { "target": "aurora", "type": "Social Connection", "note": "Benefits from Aurora's introductions into fashionable circles." }
+            { "target": "marian", "type": "Former Suitor", "note": "Proposes to Marian, then abruptly abandons her to marry the wealthy Miss Bingham." }
           ]
         }
       }
     },
     {
-      "id": "adams",
+      "id": "john",
       "name": "John Adams",
-      "initials": "JA",
       "actor": "Claybourne Elder",
       "household": "society",
-      "role": "Old-Money Gentleman & Oscar's Partner",
+      "initials": "JA",
+      "color": "#4d3d59",
       "seasons": {
         "1": {
-          "status": "Discreet aristocrat navigating society's constraints",
-          "bio": "Descended from the storied Adams presidential family, John Adams is refined, loyal, and deeply devoted to Oscar van Rhijn. He understands the perils of their secret romance far more soberly than Oscar—and quietly worries about Oscar's reckless schemes.",
+          "bio": "Wealthy, aristocratic friend of the van Rhijns and Oscar's secret romantic partner.",
           "relationships": [
-            { "target": "oscar", "type": "Secret Partner", "note": "Loves Oscar deeply while questioning Oscar's pursuit of Gladys Russell." },
-            { "target": "marian", "type": "Acquaintance", "note": "Warm and courteous toward Oscar's cousin in society gatherings." }
+            { "target": "oscar", "type": "Partner", "note": "Loves Oscar but worries about his plan to marry an heiress like Gladys." }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bannister",
+      "name": "Mr. Bannister",
+      "actor": "Simon Jones",
+      "household": "van-rhijn-staff",
+      "initials": "MB",
+      "color": "#3a526b",
+      "seasons": {
+        "1": {
+          "bio": "The dignified, fiercely loyal English butler of the Van Rhijn household. He takes great pride in proper old-money service and maintains a polite rivalry with Mr. Church across the street.",
+          "relationships": [
+            { "target": "agnes", "type": "Employer", "note": "Serves Agnes with unwavering discretion and old-world formality." },
+            { "target": "ada", "type": "Employer", "note": "Looks out for Miss Ada with quiet affection." },
+            { "target": "armstrong", "type": "Subordinate", "note": "Keeps Armstrong in check when her hostility goes too far." },
+            { "target": "bauer", "type": "Colleague", "note": "Works closely with Mrs. Bauer to run the downstairs household smoothly." },
+            { "target": "bridget", "type": "Subordinate", "note": "Supervises Bridget in the dining room and downstairs chores." },
+            { "target": "jack", "type": "Subordinate", "note": "Mentors Jack as the young footman learns the trade." },
+            { "target": "church", "type": "Rival / Frenemy", "note": "Secretly helps run Bertha's luncheon for Ward McAllister, leading to an unforgettable feud with Church." }
+          ]
+        }
+      }
+    },
+    {
+      "id": "armstrong",
+      "name": "Mrs. Armstrong",
+      "actor": "Debra Monk",
+      "household": "van-rhijn-staff",
+      "initials": "MA",
+      "color": "#465b73",
+      "seasons": {
+        "1": {
+          "bio": "Agnes's bitter, deeply prejudiced lady's maid who cares for an abusive, bedridden mother and takes out her frustration on Peggy Scott and the younger staff.",
+          "relationships": [
+            { "target": "agnes", "type": "Employer", "note": "Fiercely loyal to Agnes and terrified of losing her position." },
+            { "target": "peggy", "type": "Antagonist", "note": "Openly hostile to Peggy out of racism and jealousy over Agnes's favor; steals Peggy's personal correspondence." },
+            { "target": "bannister", "type": "Superior", "note": "Answers to Mr. Bannister, who disapproves of her cruelty." },
+            { "target": "bauer", "type": "Colleague", "note": "Frequently clashes with Mrs. Bauer over household gossip and morals." },
+            { "target": "bridget", "type": "Colleague", "note": "Hard on the young housemaid, offering little sympathy." }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bauer",
+      "name": "Mrs. Bauer",
+      "actor": "Kristine Nielsen",
+      "household": "van-rhijn-staff",
+      "initials": "MB",
+      "color": "#526880",
+      "seasons": {
+        "1": {
+          "bio": "The warmhearted, sharp-tongued German cook of the Van Rhijn house who struggles with a secret gambling debt in Season 1.",
+          "relationships": [
+            { "target": "bannister", "type": "Colleague", "note": "Relies on Bannister's steadiness and shares downstairs confidences." },
+            { "target": "bridget", "type": "Mentor", "note": "Takes Bridget under her wing and helps her navigate her difficult past." },
+            { "target": "jack", "type": "Colleague", "note": "Treats Jack like family in the kitchen." },
+            { "target": "armstrong", "type": "Rival", "note": "Frequently scolds Armstrong for her meanness toward Peggy." },
+            { "target": "agnes", "type": "Employer", "note": "Fears Agnes discovering her gambling debts, which Marian and Jack help settle." }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bridget",
+      "name": "Bridget",
+      "actor": "Taylor Richardson",
+      "household": "van-rhijn-staff",
+      "initials": "BR",
+      "color": "#5e758c",
+      "seasons": {
+        "1": {
+          "bio": "The shy, hardworking Irish housemaid carrying deep trauma from her childhood, which complicates her budding friendship with Jack.",
+          "relationships": [
+            { "target": "bauer", "type": "Mentor", "note": "Confides in Mrs. Bauer, who comforts her when she is overwhelmed." },
+            { "target": "jack", "type": "Friend / Crush", "note": "Develops a sweet mutual crush on Jack, though her past makes her pull away." },
+            { "target": "bannister", "type": "Superior", "note": "Works diligently under Mr. Bannister's supervision." },
+            { "target": "armstrong", "type": "Colleague", "note": "Wary of Mrs. Armstrong's sharp tongue." }
+          ]
+        }
+      }
+    },
+    {
+      "id": "jack",
+      "name": "Jack Trotter",
+      "actor": "Ben Ahlers",
+      "household": "van-rhijn-staff",
+      "initials": "JT",
+      "color": "#32485e",
+      "seasons": {
+        "1": {
+          "bio": "The earnest, ambitious young footman of the Van Rhijn house with a passion for clockmaking and mechanical tinkering.",
+          "relationships": [
+            { "target": "bridget", "type": "Friend / Crush", "note": "Truly fond of Bridget and determined to be patient with her." },
+            { "target": "bauer", "type": "Colleague", "note": "Helps Mrs. Bauer out when she gets tangled in gambling trouble." },
+            { "target": "bannister", "type": "Superior", "note": "Learns the finer points of service from Mr. Bannister." },
+            { "target": "peggy", "type": "Friend", "note": "Kind and respectful to Peggy from the day she arrives." }
+          ]
+        }
+      }
+    },
+    {
+      "id": "turner",
+      "name": "Miss Turner",
+      "actor": "Kelley Curran",
+      "household": "russell-staff",
+      "initials": "MT",
+      "color": "#7a4a4a",
+      "seasons": {
+        "1": {
+          "bio": "Bertha's scheming, ambitious lady's maid who despises her station and attempts to seduce George Russell.",
+          "relationships": [
+            { "target": "bertha", "type": "Employer", "note": "Resents Bertha's authority and undermines her behind the scenes." },
+            { "target": "george", "type": "Target", "note": "Rejected harshly by George after sneaking into his bed; eventually dismissed." },
+            { "target": "church", "type": "Colleague", "note": "Clashes with Church over household hierarchy; he helps uncover her scheming." },
+            { "target": "watson", "type": "Colleague", "note": "Shares downstairs tension in the Russell mansion." }
+          ]
+        }
+      }
+    },
+    {
+      "id": "church",
+      "name": "Mr. Church",
+      "actor": "Jack Gilpin",
+      "household": "russell-staff",
+      "initials": "MC",
+      "color": "#6e4242",
+      "seasons": {
+        "1": {
+          "bio": "The principled, meticulous butler of the Russell mansion. Proud of his house's growing prestige and fiercely defensive of his domain against Mr. Bannister.",
+          "relationships": [
+            { "target": "bertha", "type": "Employer", "note": "Works tirelessly to execute Bertha's ambitious parties and luncheons." },
+            { "target": "george", "type": "Employer", "note": "Commands George's respect for his discretion and steady leadership." },
+            { "target": "bannister", "type": "Rival / Frenemy", "note": "Furious when Bertha secretly hires Bannister to run her luncheon; the two later call a truce." },
+            { "target": "bruce", "type": "Colleague", "note": "Partners seamlessly with Mrs. Bruce to manage the massive Russell staff." },
+            { "target": "watson", "type": "Subordinate", "note": "Respects Watson's refinement as George's valet." },
+            { "target": "turner", "type": "Antagonist", "note": "Suspicious of Turner's ambition and helps bring her scheming to light." }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bruce",
+      "name": "Mrs. Bruce",
+      "actor": "Celia Keenan-Bolger",
+      "household": "russell-staff",
+      "initials": "MB",
+      "color": "#804e4e",
+      "seasons": {
+        "1": {
+          "bio": "The competent, warm, and deeply observant housekeeper of the Russell mansion who keeps the household running like clockwork.",
+          "relationships": [
+            { "target": "church", "type": "Colleague", "note": "Her trusted partner in managing the Russell household downstairs." },
+            { "target": "bertha", "type": "Employer", "note": "Loyal to Bertha and pragmatic about her employer's social ambitions." },
+            { "target": "bordens", "type": "Colleague", "note": "Works closely with Chef Baudin (Borden) and backs him up when his secret comes out." },
+            { "target": "turner", "type": "Superior", "note": "Keeps a watchful eye on Turner's behavior." }
+          ]
+        }
+      }
+    },
+    {
+      "id": "watson",
+      "name": "Mr. Watson",
+      "actor": "Michael Cerveris",
+      "household": "russell-staff",
+      "initials": "MW",
+      "color": "#5c3636",
+      "seasons": {
+        "1": {
+          "bio": "George Russell's cultured, mysterious valet who is actually a former wealthy businessman (Collyer) fallen on hard times and secretly watching over his estranged daughter.",
+          "relationships": [
+            { "target": "george", "type": "Employer", "note": "Serves George with impeccable polish and quiet dignity." },
+            { "target": "church", "type": "Superior", "note": "Maintains mutual respect with Mr. Church despite his enigmatic background." },
+            { "target": "turner", "type": "Colleague", "note": "Observes Turner's indiscretions and keeps his distance." }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bordens",
+      "name": "Chef Baudin (Borden)",
+      "actor": "Douglas Sills",
+      "household": "russell-staff",
+      "initials": "CB",
+      "color": "#8f5858",
+      "seasons": {
+        "1": {
+          "bio": "The Russells' flamboyant 'French' chef who is actually Josh Borden from Wichita, Kansas—hired back by George and Bertha after his secret is exposed because his cooking is simply too good.",
+          "relationships": [
+            { "target": "bertha", "type": "Employer", "note": "Initially fired when his fake French identity is revealed, then rehired to save Bertha's society dinners." },
+            { "target": "bruce", "type": "Colleague", "note": "Shares a warm camaraderie and quiet mutual admiration with Mrs. Bruce." },
+            { "target": "church", "type": "Colleague", "note": "Part of the senior Russell staff team executing grand banquets." }
           ]
         }
       }

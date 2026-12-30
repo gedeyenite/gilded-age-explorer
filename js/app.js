@@ -195,9 +195,10 @@
   function createAvatarElement(char, hh, extraClass = '') {
     const wrapper = document.createElement('div');
     wrapper.className = `avatar ${extraClass}`.trim();
-    wrapper.style.setProperty('--avatar-bg', hh ? hh.bg : 'rgba(212, 175, 55, 0.16)');
-    wrapper.style.setProperty('--avatar-ring', hh ? hh.color : '#d4af37');
-    wrapper.style.setProperty('--avatar-fg', hh ? hh.color : '#f2d98d');
+    const fallbackBg = char.color || (hh ? hh.color : '#252a38');
+    const ringColor = extraClass.includes('detail-avatar') ? '#d4af37' : '#9e8229';
+    wrapper.style.setProperty('--avatar-bg', fallbackBg);
+    wrapper.style.setProperty('--avatar-ring', ringColor);
 
     const monogram = document.createElement('span');
     monogram.className = 'avatar-monogram';
@@ -286,7 +287,7 @@
       const isActive = state.activeHousehold === item.id;
       btn.className = 'filter-pill' + (isActive ? ' is-active' : '');
       btn.setAttribute('aria-selected', String(isActive));
-      btn.style.setProperty('--pill-color', item.color);
+      btn.style.setProperty('--pill-color', item.accent || item.color);
       btn.style.setProperty('--pill-bg', item.bg);
 
       btn.innerHTML = `
@@ -382,7 +383,7 @@
       card.setAttribute('role', 'listitem');
       card.setAttribute('tabindex', '0');
       card.dataset.id = char.id;
-      card.style.setProperty('--card-accent', hh ? hh.color : '#d4af37');
+      card.style.setProperty('--card-accent', hh ? hh.accent || hh.color : '#d4af37');
 
       if (isSelected) {
         card.classList.add('is-selected');
@@ -413,14 +414,13 @@
 
       const roleEl = document.createElement('p');
       roleEl.className = 'card-role';
-      roleEl.textContent = char.role || '';
+      roleEl.textContent = char.actor || char.role || '';
       card.appendChild(roleEl);
 
       if (hh) {
         const badge = document.createElement('span');
         badge.className = 'household-badge';
-        badge.style.setProperty('--badge-color', hh.color);
-        badge.style.setProperty('--badge-bg', hh.bg);
+        badge.style.setProperty('--badge-fill', hh.color);
         badge.textContent = hh.shortLabel || hh.label;
         card.appendChild(badge);
       }
@@ -484,13 +484,11 @@
         <h2 class="detail-name">${escapeHtml(char.name)}</h2>
         <button type="button" class="detail-close" id="detailCloseBtn" aria-label="Close character details">&times;</button>
       </div>
-      <p class="detail-role">${escapeHtml(char.role || '')}</p>
+      ${char.role ? `<p class="detail-role">${escapeHtml(char.role)}</p>` : ''}
       <div class="detail-meta-pills">
         ${
           hh
-            ? `<span class="household-badge" style="--badge-color:${escapeHtml(hh.color)};--badge-bg:${escapeHtml(
-                hh.bg
-              )}">${escapeHtml(hh.label)}</span>`
+            ? `<span class="household-badge" style="--badge-fill:${escapeHtml(hh.color)}">${escapeHtml(hh.label)}</span>`
             : ''
         }
         ${char.actor ? `<span class="actor-pill">Played by ${escapeHtml(char.actor)}</span>` : ''}
@@ -743,6 +741,13 @@
     try {
       state.data = await loadData();
       state.activeSeason = (state.data.meta && state.data.meta.defaultSeason) || '1';
+
+      // Pre-select the default character (Marian) on desktop so the sticky dossier is populated immediately,
+      // while leaving mobile uncluttered on initial load so users see the full portrait grid first.
+      const defaultCharId = state.data.meta && state.data.meta.defaultCharacter;
+      if (!isMobileViewport() && defaultCharId && getSeasonEntry(getCharacterById(defaultCharId))) {
+        state.selectedId = defaultCharId;
+      }
 
       if (dom.dataModeIndicator) {
         dom.dataModeIndicator.textContent =

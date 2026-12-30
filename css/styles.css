@@ -4,38 +4,33 @@
    ========================================================================== */
 
 :root {
-  /* Core Dark Palette */
-  --bg-canvas: #0d0c10;
-  --bg-elevated: #16141c;
-  --bg-card: #1b1823;
-  --bg-card-hover: #221e2c;
-  --bg-inset: #121017;
+  /* Core Dark Palette (aligned with original Gilded Age Explorer theme) */
+  --bg-canvas: #0f1117;
+  --bg-elevated: #161923;
+  --bg-card: #181c26;
+  --bg-card-hover: #212636;
+  --bg-inset: #11141c;
+  --border-subtle: #2c3140;
 
   /* Antique Gold & Parchment Text */
   --gold-bright: #f2d98d;
   --gold: #d4af37;
-  --gold-muted: #9e7f2b;
-  --gold-border: rgba(212, 175, 55, 0.24);
-  --gold-border-strong: rgba(212, 175, 55, 0.58);
-  --gold-glow: rgba(212, 175, 55, 0.16);
+  --gold-muted: #9e8229;
+  --gold-border: rgba(158, 130, 41, 0.45);
+  --gold-border-strong: rgba(212, 175, 55, 0.72);
+  --gold-glow: rgba(212, 175, 55, 0.2);
 
-  --text-primary: #f5efe2;
-  --text-secondary: #b9b1a3;
-  --text-muted: #847c70;
+  --text-primary: #f0ece1;
+  --text-secondary: #a6a29a;
+  --text-muted: #7f7c75;
 
-  /* Household Accent Tokens (editable here or synced with data/characters.json) */
-  --hh-van-rhijn: #a78bfa;
-  --hh-van-rhijn-bg: rgba(167, 139, 250, 0.16);
-  --hh-van-rhijn-staff: #7dd3fc;
-  --hh-van-rhijn-staff-bg: rgba(125, 211, 252, 0.15);
-  --hh-russell: #eab308;
-  --hh-russell-bg: rgba(234, 179, 8, 0.16);
-  --hh-russell-staff: #fb923c;
-  --hh-russell-staff-bg: rgba(251, 146, 60, 0.16);
-  --hh-scott: #34d399;
-  --hh-scott-bg: rgba(52, 211, 153, 0.15);
-  --hh-society: #fb7185;
-  --hh-society-bg: rgba(251, 113, 133, 0.16);
+  /* Household Badge Tokens (exact heritage palette from Season 1 Explorer) */
+  --hh-van-rhijn: #4a6fa5;
+  --hh-van-rhijn-staff: #3a526b;
+  --hh-russell: #9e3a3a;
+  --hh-russell-staff: #733e3e;
+  --hh-scott: #3d7a5a;
+  --hh-society: #7b5e8d;
 
   /* Typography */
   --font-display: 'Cormorant Garamond', 'Didot', 'Bodoni MT', Georgia, serif;
@@ -576,15 +571,15 @@ button {
 /* Portrait / Monogram Avatar */
 .avatar {
   position: relative;
-  width: 78px;
-  height: 78px;
+  width: 82px;
+  height: 82px;
   border-radius: 50%;
   margin-bottom: 11px;
   overflow: hidden;
   flex-shrink: 0;
-  background: var(--avatar-bg, rgba(212, 175, 55, 0.14));
-  border: 2px solid var(--avatar-ring, var(--gold-border-strong));
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  background: var(--avatar-bg, #252a38);
+  border: 2px solid var(--avatar-ring, var(--gold-muted));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
 }
 
 .avatar-monogram {
@@ -593,11 +588,11 @@ button {
   display: grid;
   place-items: center;
   font-family: var(--font-display);
-  font-size: 1.55rem;
+  font-size: 1.6rem;
   font-weight: 700;
   letter-spacing: 0.05em;
-  color: var(--avatar-fg, var(--gold-bright));
-  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.12), transparent 65%);
+  color: #ffffff;
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.16), transparent 68%);
 }
 
 .avatar-img {
@@ -643,14 +638,15 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 3px 9px;
+  padding: 3px 10px;
   border-radius: var(--radius-pill);
-  font-size: 0.68rem;
+  font-size: 0.67rem;
   font-weight: 600;
-  letter-spacing: 0.03em;
-  color: var(--badge-color, var(--gold-bright));
-  background: var(--badge-bg, rgba(212, 175, 55, 0.14));
-  border: 1px solid color-mix(in srgb, var(--badge-color, var(--gold)) 35%, transparent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  background: var(--badge-fill, var(--gold-muted));
+  border: 1px solid rgba(255, 255, 255, 0.14);
   margin-top: auto;
 }
 
