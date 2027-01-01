@@ -281,6 +281,180 @@ button {
   color: var(--text-muted);
 }
 
+/* ==========================================================================
+   Episode Progress Bar (Spoiler-Free Shield)
+   ========================================================================== */
+
+.episode-bar {
+  max-width: 1360px;
+  margin: 0 auto 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.09), rgba(22, 25, 35, 0.9));
+  border: 1px solid var(--gold-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.episode-bar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.episode-shield-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--gold-bright);
+  flex-shrink: 0;
+}
+
+.shield-icon {
+  width: 15px;
+  height: 15px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.episode-dropdown-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-end;
+}
+
+.ep-step-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-border);
+  background: var(--bg-inset);
+  color: var(--gold-bright);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+}
+
+.ep-step-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ep-step-btn:hover:not(:disabled) {
+  background: rgba(212, 175, 55, 0.2);
+  border-color: var(--gold-border-strong);
+}
+
+.ep-step-btn:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+.episode-select {
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: inherit;
+  min-width: 0;
+  max-width: 100%;
+  height: 32px;
+  padding: 0 28px 0 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--gold-border);
+  background-color: var(--bg-inset);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23d4af37' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+@media (max-width: 767px) {
+  .episode-select {
+    font-size: 14px;
+    flex: 1;
+  }
+}
+
+.episode-select:focus {
+  border-color: var(--gold-border-strong);
+  box-shadow: 0 0 0 2px var(--gold-glow);
+}
+
+.episode-select option {
+  background-color: #161923;
+  color: #f0ece1;
+}
+
+.episode-pills {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 1px;
+}
+
+.episode-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.ep-pill {
+  flex: 1 0 auto;
+  min-width: 34px;
+  height: 27px;
+  padding: 0 7px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.ep-pill:active {
+  transform: scale(0.96);
+}
+
+.ep-pill:hover {
+  color: var(--text-primary);
+  border-color: rgba(212, 175, 55, 0.45);
+}
+
+.ep-pill.is-watched {
+  color: var(--gold-bright);
+  border-color: rgba(212, 175, 55, 0.32);
+  background: rgba(212, 175, 55, 0.1);
+}
+
+.ep-pill.is-active {
+  color: #14110b;
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.32);
+}
+
 /* Controls Bar (Search + Household Pills) */
 .controls-bar {
   max-width: 1360px;
@@ -545,7 +719,7 @@ button {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 16px 12px 14px;
+  padding: 30px 12px 14px;
   border-radius: var(--radius-md);
   background: linear-gradient(180deg, var(--bg-card) 0%, #15131b 100%);
   border: 1px solid rgba(255, 255, 255, 0.07);
@@ -604,10 +778,11 @@ button {
   position: absolute;
   top: 8px;
   right: 8px;
+  z-index: 2;
   max-width: calc(100% - 16px);
   padding: 2px 8px;
   border-radius: var(--radius-pill);
-  font-size: 0.66rem;
+  font-size: 0.64rem;
   font-weight: 600;
   letter-spacing: 0.03em;
   background: rgba(212, 175, 55, 0.2);
@@ -618,10 +793,42 @@ button {
   text-overflow: ellipsis;
 }
 
+.character-card:has(.card-ep-tag) .connection-ribbon {
+  max-width: calc(100% - 76px);
+}
+
 .character-card.is-selected .connection-ribbon {
   background: var(--gold);
   color: #14110b;
   border-color: var(--gold-bright);
+}
+
+/* Episode Debut / Updated Indicator on Card */
+.card-ep-tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  font-size: 0.61rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.card-ep-tag.is-new {
+  background: rgba(61, 122, 90, 0.28);
+  border: 1px solid rgba(105, 184, 142, 0.6);
+  color: #a8e8c4;
+}
+
+.card-ep-tag.is-updated {
+  background: rgba(212, 175, 55, 0.14);
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  color: var(--gold-bright);
 }
 
 /* Portrait / Monogram Avatar */
@@ -915,6 +1122,88 @@ button {
   color: var(--text-primary);
 }
 
+/* Progressive Episode-by-Episode Story Timeline */
+.story-timeline {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.timeline-item {
+  position: relative;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.timeline-item.is-current {
+  background: rgba(212, 175, 55, 0.1);
+  border-color: var(--gold-border-strong);
+}
+
+.timeline-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.timeline-ep-tag {
+  font-size: 0.67rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gold-bright);
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(212, 175, 55, 0.16);
+}
+
+.timeline-item.is-current .timeline-ep-tag {
+  background: var(--gold);
+  color: #14110b;
+}
+
+.timeline-latest-badge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #a8e8c4;
+}
+
+.timeline-text {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.spoiler-shield-note {
+  margin-top: 10px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed rgba(212, 175, 55, 0.34);
+  background: rgba(212, 175, 55, 0.04);
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.spoiler-shield-note svg {
+  width: 14px;
+  height: 14px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
 /* Relationship List */
 .relationship-list {
   list-style: none;
@@ -1042,8 +1331,8 @@ button {
 
   body:not([data-active-view="ios"]) .detail-panel {
     position: sticky;
-    top: 164px;
-    max-height: calc(100dvh - 184px);
+    top: var(--header-offset, 232px);
+    max-height: calc(100dvh - var(--header-offset, 232px) - 20px);
     transform: none !important;
     border-radius: var(--radius-lg);
     border: 1px solid var(--gold-border);
@@ -1131,10 +1420,36 @@ button {
 /* ---- Laptop / Desktop View (>= 1180px) ---- */
 @media (min-width: 1180px) {
   body[data-active-view="laptop"] .header-inner,
+  body[data-active-view="laptop"] .episode-bar,
   body[data-active-view="laptop"] .controls-bar,
   body[data-active-view="laptop"] .network-banner-inner,
   body[data-active-view="laptop"] .workspace {
     max-width: 1440px;
+  }
+
+  body[data-active-view="laptop"] .episode-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 7px 14px;
+  }
+
+  body[data-active-view="laptop"] .episode-bar-top {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+  }
+
+  body[data-active-view="laptop"] .episode-dropdown-group {
+    flex: 0 0 auto;
+  }
+
+  body[data-active-view="laptop"] .episode-select {
+    min-width: 240px;
+  }
+
+  body[data-active-view="laptop"] .episode-pills {
+    justify-content: flex-end;
   }
 
   body[data-active-view="laptop"] .controls-bar {
@@ -1165,8 +1480,8 @@ button {
   }
 
   body[data-active-view="laptop"] .detail-panel {
-    top: 142px;
-    max-height: calc(100dvh - 162px);
+    top: var(--header-offset, 198px);
+    max-height: calc(100dvh - var(--header-offset, 198px) - 20px);
   }
 }
 
@@ -1224,6 +1539,20 @@ body[data-preview-frame="ios"] .season-btn {
   font-size: 0.74rem;
 }
 
+body[data-preview-frame="ios"] .episode-bar-top {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+body[data-preview-frame="ios"] .episode-dropdown-group {
+  width: 100%;
+}
+
+body[data-preview-frame="ios"] .episode-select {
+  flex: 1;
+}
+
 body[data-preview-frame="ios"] .character-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 11px;
@@ -1268,8 +1597,8 @@ body[data-preview-frame="ipad"] .character-grid {
 }
 
 body[data-preview-frame="ipad"] .detail-panel {
-  top: 174px;
-  max-height: calc(100dvh - 208px);
+  top: var(--header-offset, 240px);
+  max-height: calc(100dvh - var(--header-offset, 240px) - 24px);
 }
 
 /* ==========================================================================

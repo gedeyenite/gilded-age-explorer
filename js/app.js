@@ -1,6 +1,7 @@
 /* ==========================================================================
    The Gilded Age Explorer — Application Logic
-   Zero-build static ES5/ES6+ vanilla JS, works on GitHub Pages AND file://
+   Zero-build static ES6+ vanilla JS, works on GitHub Pages, Vercel, AND file://
+   Supports episode-by-episode spoiler-free character & relationship progression.
    ========================================================================== */
 
 (function () {
@@ -8,10 +9,12 @@
 
   const IOS_MAX_WIDTH = 767;
   const IPAD_MAX_WIDTH = 1179;
+  const STORAGE_KEY = 'tga_explorer_progress_v1';
 
   const state = {
     data: null,
     activeSeason: '1',
+    episodeBySeason: {},
     activeHousehold: 'all',
     searchQuery: '',
     selectedId: null,
@@ -22,9 +25,15 @@
 
   // Cached DOM references
   const dom = {
+    appHeader: document.querySelector('.app-header'),
     seasonSubtitle: document.getElementById('seasonSubtitle'),
     seasonSwitcher: document.getElementById('seasonSwitcher'),
     viewSwitcher: document.getElementById('viewSwitcher'),
+    episodeBar: document.getElementById('episodeBar'),
+    episodeSelect: document.getElementById('episodeSelect'),
+    episodePills: document.getElementById('episodePills'),
+    epPrevBtn: document.getElementById('epPrevBtn'),
+    epNextBtn: document.getElementById('epNextBtn'),
     searchInput: document.getElementById('searchInput'),
     searchClear: document.getElementById('searchClear'),
     householdFilters: document.getElementById('householdFilters'),
@@ -47,7 +56,35 @@
   };
 
   /* ------------------------------------------------------------------------
-     Data Loading (JSON over HTTP/GitHub Pages, automatic JS fallback on file://)
+     Local Progress Persistence (Remembers Season & Spoiler-Free Episode)
+     ------------------------------------------------------------------------ */
+  function loadSavedProgress() {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? parsed : null;
+    } catch (_err) {
+      return null;
+    }
+  }
+
+  function saveProgress() {
+    try {
+      window.localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+          activeSeason: state.activeSeason,
+          episodeBySeason: state.episodeBySeason
+        })
+      );
+    } catch (_err) {
+      // Ignore storage errors (private mode / restricted environments)
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Data Loading (JSON over HTTP/Vercel/GitHub Pages, JS fallback on file://)
      ------------------------------------------------------------------------ */
   async function loadData() {
     const isFileProtocol = window.location.protocol === 'file:';
@@ -74,7 +111,61 @@
   }
 
   /* ------------------------------------------------------------------------
-     Data Helpers
+     Season & Episode Helpers
+     ------------------------------------------------------------------------ */
+  function getSeasonsList() {
+    return (state.data && state.data.meta && state.data.meta.seasons) || [];
+  }
+
+  function getSeasonObject(seasonId = state.activeSeason) {
+    return getSeasonsList().find((s) => String(s.id) === String(seasonId)) || null;
+  }
+
+  function getSeasonEpisodes(seasonId = state.activeSeason) {
+    const seasonObj = getSeasonObject(seasonId);
+    if (seasonObj && Array.isArray(seasonObj.episodes) && seasonObj.episodes.length > 0) {
+      return seasonObj.episodes;
+    }
+    return [{ number: 1, title: 'Premiere' }];
+  }
+
+  function getActiveEpisode(seasonId = state.activeSeason) {
+    const key = String(seasonId);
+    const episodes = getSeasonEpisodes(key);
+    const maxEp = episodes[episodes.length - 1].number;
+    const saved = Number(state.episodeBySeason[key]);
+    if (Number.isFinite(saved) && saved >= 1 && saved <= maxEp) {
+      return saved;
+    }
+    return episodes[0].number;
+  }
+
+  function getEpisodeObject(epNumber, seasonId = state.activeSeason) {
+    return getSeasonEpisodes(seasonId).find((ep) => ep.number === epNumber) || null;
+  }
+
+  function setActiveEpisode(epNumber) {
+    const episodes = getSeasonEpisodes(state.activeSeason);
+    const minEp = episodes[0].number;
+    const maxEp = episodes[episodes.length - 1].number;
+    const clamped = Math.max(minEp, Math.min(maxEp, Number(epNumber) || minEp));
+
+    if (getActiveEpisode() === clamped) return;
+
+    state.episodeBySeason[String(state.activeSeason)] = clamped;
+    saveProgress();
+
+    // If the currently selected character hasn't debuted yet in this earlier episode, clear selection
+    if (state.selectedId && !resolveCharacterState(getCharacterById(state.selectedId))) {
+      state.selectedId = null;
+      closeSheet();
+    }
+
+    renderAll();
+  }
+
+  /* ------------------------------------------------------------------------
+     Episode-Aware Character & Relationship Resolution (100% Spoiler-Free)
      ------------------------------------------------------------------------ */
   function getHouseholdMap() {
     const map = {};
@@ -95,73 +186,221 @@
 
   function isSeasonAvailable(seasonObj) {
     if (seasonObj.available === true) return true;
-    // Auto-activate a season as soon as any character has data for it
     return (state.data.characters || []).some((c) => Boolean(getSeasonEntry(c, seasonObj.id)));
   }
 
-  function getSeasonCharacters(seasonId = state.activeSeason) {
-    return (state.data.characters || []).filter((c) => Boolean(getSeasonEntry(c, seasonId)));
+  function resolveVersionedField(entries, epNum, fallback) {
+    if (!Array.isArray(entries) || entries.length === 0) return fallback;
+    let resolved = fallback;
+    let latestEp = -Infinity;
+    entries.forEach((item) => {
+      const itemEp = Number(item.episode) || 1;
+      if (itemEp <= epNum && itemEp >= latestEp) {
+        latestEp = itemEp;
+        resolved = item.value;
+      }
+    });
+    return resolved;
   }
 
   /**
-   * Builds a deduplicated list of relationships for a character in the active season.
-   * Combines explicit outgoing relationships AND reverse links from other characters,
-   * so adding a link on one side still lights up the full network automatically.
+   * Resolves a character's spoiler-free state for the active season and episode.
+   * Returns null if the character has not yet appeared by `epNum`.
    */
-  function getCharacterRelationships(characterId, seasonId = state.activeSeason) {
-    const character = getCharacterById(characterId);
+  function resolveCharacterState(
+    character,
+    seasonId = state.activeSeason,
+    epNum = getActiveEpisode(seasonId)
+  ) {
     const entry = getSeasonEntry(character, seasonId);
-    if (!entry) return [];
+    if (!entry) return null;
+
+    const introducedEpisode = Number(entry.introducedEpisode) || 1;
+    if (epNum < introducedEpisode) return null;
+
+    const displayName = resolveVersionedField(
+      entry.nameByEpisode,
+      epNum,
+      entry.name || character.name
+    );
+
+    const household = resolveVersionedField(
+      entry.householdByEpisode,
+      epNum,
+      entry.household || character.household
+    );
+
+    const role = resolveVersionedField(
+      entry.roleByEpisode,
+      epNum,
+      entry.role || character.role || ''
+    );
+
+    const allUpdates = Array.isArray(entry.updates) ? entry.updates : [];
+    const unlockedUpdates = allUpdates
+      .filter((u) => (Number(u.episode) || 1) <= epNum)
+      .sort((a, b) => (Number(a.episode) || 1) - (Number(b.episode) || 1));
+
+    const hasFutureUpdates = allUpdates.some((u) => (Number(u.episode) || 1) > epNum);
+
+    // Status progresses to the most recent unlocked update that provides a status
+    let status = entry.status || '';
+    for (let i = unlockedUpdates.length - 1; i >= 0; i -= 1) {
+      if (unlockedUpdates[i].status) {
+        status = unlockedUpdates[i].status;
+        break;
+      }
+    }
+
+    const isNewInEpisode = introducedEpisode === epNum && epNum > 1;
+    const isUpdatedInEpisode =
+      !isNewInEpisode && epNum > 1 && unlockedUpdates.some((u) => Number(u.episode) === epNum);
+
+    return {
+      character,
+      entry,
+      introducedEpisode,
+      displayName,
+      household,
+      role,
+      status,
+      bio: entry.bio || '',
+      unlockedUpdates,
+      hasFutureUpdates,
+      isNewInEpisode,
+      isUpdatedInEpisode
+    };
+  }
+
+  function getVisibleCharacters(
+    seasonId = state.activeSeason,
+    epNum = getActiveEpisode(seasonId)
+  ) {
+    const results = [];
+    (state.data.characters || []).forEach((char) => {
+      const resolved = resolveCharacterState(char, seasonId, epNum);
+      if (resolved) results.push(resolved);
+    });
+    return results;
+  }
+
+  function getTotalSeasonCastCount(seasonId = state.activeSeason) {
+    return (state.data.characters || []).filter((c) => Boolean(getSeasonEntry(c, seasonId))).length;
+  }
+
+  function resolveRelationshipAtEpisode(rel, epNum) {
+    const fromEp = Number(rel.fromEpisode) || 1;
+    if (epNum < fromEp) return null;
+    if (rel.untilEpisode && epNum > Number(rel.untilEpisode)) return null;
+
+    if (Array.isArray(rel.states) && rel.states.length > 0) {
+      let chosen = null;
+      let latestEp = -Infinity;
+      rel.states.forEach((st) => {
+        const stEp = Number(st.episode) || 1;
+        if (stEp <= epNum && stEp >= latestEp) {
+          latestEp = stEp;
+          chosen = st;
+        }
+      });
+      if (!chosen) return null;
+      return {
+        target: rel.target,
+        type: chosen.type || rel.type || 'Connection',
+        note: chosen.note !== undefined ? chosen.note : rel.note || '',
+        updatedInEpisode: latestEp === epNum && epNum > 1
+      };
+    }
+
+    return {
+      target: rel.target,
+      type: rel.type || 'Connection',
+      note: rel.note || '',
+      updatedInEpisode: fromEp === epNum && epNum > 1
+    };
+  }
+
+  /**
+   * Builds a deduplicated, spoiler-free list of relationships for a character
+   * as of `(seasonId, epNum)`. Never reveals targets or notes from future episodes.
+   */
+  function getCharacterRelationships(
+    characterId,
+    seasonId = state.activeSeason,
+    epNum = getActiveEpisode(seasonId)
+  ) {
+    const character = getCharacterById(characterId);
+    const resolvedSelf = resolveCharacterState(character, seasonId, epNum);
+    if (!resolvedSelf) return [];
 
     const byTarget = new Map();
-    const explicit = Array.isArray(entry.relationships) ? entry.relationships : [];
+    const explicit = Array.isArray(resolvedSelf.entry.relationships)
+      ? resolvedSelf.entry.relationships
+      : [];
 
     explicit.forEach((rel) => {
       const targetChar = getCharacterById(rel.target);
-      if (!targetChar || !getSeasonEntry(targetChar, seasonId)) return;
-      byTarget.set(rel.target, {
-        target: rel.target,
-        type: rel.type || 'Connection',
-        note: rel.note || ''
+      if (!targetChar || !resolveCharacterState(targetChar, seasonId, epNum)) return;
+      const resolvedRel = resolveRelationshipAtEpisode(rel, epNum);
+      if (!resolvedRel) return;
+      byTarget.set(rel.target, resolvedRel);
+    });
+
+    // Discover reverse connections if another visible character links to characterId at or before epNum
+    getVisibleCharacters(seasonId, epNum).forEach((otherResolved) => {
+      const other = otherResolved.character;
+      if (other.id === characterId || byTarget.has(other.id)) return;
+      const reverseMatch = (otherResolved.entry.relationships || []).find(
+        (r) => r.target === characterId
+      );
+      if (!reverseMatch) return;
+      const resolvedRev = resolveRelationshipAtEpisode(reverseMatch, epNum);
+      if (!resolvedRev) return;
+      byTarget.set(other.id, {
+        target: other.id,
+        type: resolvedRev.type || 'Connected',
+        note: resolvedRev.note || '',
+        updatedInEpisode: resolvedRev.updatedInEpisode
       });
     });
 
-    // Discover reverse connections if another character points to characterId
-    getSeasonCharacters(seasonId).forEach((other) => {
-      if (other.id === characterId || byTarget.has(other.id)) return;
-      const otherEntry = getSeasonEntry(other, seasonId);
-      const reverseMatch = (otherEntry.relationships || []).find((r) => r.target === characterId);
-      if (reverseMatch) {
-        byTarget.set(other.id, {
-          target: other.id,
-          type: reverseMatch.type || 'Connected',
-          note: reverseMatch.note || ''
-        });
-      }
-    });
-
     return Array.from(byTarget.values());
+  }
+
+  function hasFutureRelationshipChanges(characterId, seasonId, epNum) {
+    const character = getCharacterById(characterId);
+    const entry = getSeasonEntry(character, seasonId);
+    if (!entry || !Array.isArray(entry.relationships)) return false;
+
+    return entry.relationships.some((rel) => {
+      if ((Number(rel.fromEpisode) || 1) > epNum) return true;
+      if (Array.isArray(rel.states)) {
+        return rel.states.some((st) => (Number(st.episode) || 1) > epNum);
+      }
+      return false;
+    });
   }
 
   function getFilteredCharacters() {
     const query = state.searchQuery.trim().toLowerCase();
     const hhMap = getHouseholdMap();
 
-    return getSeasonCharacters().filter((char) => {
-      if (state.activeHousehold !== 'all' && char.household !== state.activeHousehold) {
+    return getVisibleCharacters().filter((resolved) => {
+      if (state.activeHousehold !== 'all' && resolved.household !== state.activeHousehold) {
         return false;
       }
       if (!query) return true;
 
-      const entry = getSeasonEntry(char);
-      const hh = hhMap[char.household];
+      const hh = hhMap[resolved.household];
+      const updatesText = resolved.unlockedUpdates.map((u) => u.text).join(' ');
       const haystack = [
-        char.name,
-        char.actor,
-        char.role,
+        resolved.displayName,
+        resolved.character.actor,
+        resolved.role,
         hh ? hh.label : '',
-        entry ? entry.status : '',
-        entry ? entry.bio : ''
+        resolved.status,
+        resolved.bio,
+        updatesText
       ]
         .join(' ')
         .toLowerCase();
@@ -170,11 +409,11 @@
     });
   }
 
-  function getInitials(char) {
+  function getInitials(char, displayName) {
     if (char.initials) return char.initials;
-    return char.name
+    return (displayName || char.name)
       .split(/\s+/)
-      .filter((part) => !/^(mr\.|mrs\.|miss|ms\.|chef|dr\.)$/i.test(part))
+      .filter((part) => !/^(mr\.|mrs\.|miss|ms\.|chef|dr\.|rev\.|monsieur)$/i.test(part))
       .slice(0, 2)
       .map((part) => part[0])
       .join('')
@@ -198,7 +437,6 @@
   }
 
   function getActiveView() {
-    // On actual phones (< 768px), always stay in native iOS view
     if (window.innerWidth <= IOS_MAX_WIDTH) return 'ios';
     return state.viewOverride || getNaturalView();
   }
@@ -207,13 +445,20 @@
     return getActiveView() === 'ios';
   }
 
+  function syncHeaderOffset() {
+    if (!dom.appHeader) return;
+    const h = Math.ceil(dom.appHeader.getBoundingClientRect().height);
+    if (h > 0) {
+      document.documentElement.style.setProperty('--header-offset', `${h + 14}px`);
+    }
+  }
+
   function applyViewportLayout() {
     const natural = getNaturalView();
     const active = getActiveView();
 
     document.body.dataset.activeView = active;
 
-    // Only wrap in a simulated device frame when viewing a smaller form factor on a larger screen
     const shouldFrame =
       (active === 'ios' && natural !== 'ios') ||
       (active === 'ipad' && natural === 'laptop');
@@ -232,16 +477,17 @@
       dom.viewModeIndicator.textContent = labels[active] || 'Responsive View';
     }
 
-    // Close mobile sheet cleanly when switching into iPad or Laptop split-view
     if (active !== 'ios' && state.sheetOpen) {
       closeSheet();
     }
+
+    requestAnimationFrame(syncHeaderOffset);
   }
 
   /* ------------------------------------------------------------------------
      Avatar Markup with Graceful Monogram Fallback
      ------------------------------------------------------------------------ */
-  function createAvatarElement(char, hh, extraClass = '') {
+  function createAvatarElement(char, hh, displayName, extraClass = '') {
     const wrapper = document.createElement('div');
     wrapper.className = `avatar ${extraClass}`.trim();
     const fallbackBg = char.color || (hh ? hh.color : '#252a38');
@@ -252,12 +498,12 @@
     const monogram = document.createElement('span');
     monogram.className = 'avatar-monogram';
     monogram.setAttribute('aria-hidden', 'true');
-    monogram.textContent = getInitials(char);
+    monogram.textContent = getInitials(char, displayName);
 
     const img = document.createElement('img');
     img.className = 'avatar-img';
     img.src = `images/${char.id}.png`;
-    img.alt = char.name;
+    img.alt = displayName || char.name;
     img.loading = 'lazy';
     img.decoding = 'async';
 
@@ -274,10 +520,10 @@
   }
 
   /* ------------------------------------------------------------------------
-     Rendering: Seasons, Filters, Legend, Grid, Banner, Detail Panel
+     Rendering: Seasons, Episode Progress Bar, Filters, Legend, Grid, Dossier
      ------------------------------------------------------------------------ */
   function renderSeasonSwitcher() {
-    const seasons = (state.data.meta && state.data.meta.seasons) || [];
+    const seasons = getSeasonsList();
     dom.seasonSwitcher.innerHTML = '';
 
     seasons.forEach((season) => {
@@ -296,11 +542,22 @@
         btn.addEventListener('click', () => {
           if (state.activeSeason === season.id) return;
           state.activeSeason = season.id;
-          // Clear selection if selected character isn't in the newly chosen season
-          if (state.selectedId && !getSeasonEntry(getCharacterById(state.selectedId), season.id)) {
+          saveProgress();
+
+          // Clear selection if selected character isn't visible in the newly chosen season/episode
+          if (state.selectedId && !resolveCharacterState(getCharacterById(state.selectedId))) {
             state.selectedId = null;
             closeSheet();
           }
+
+          // On desktop, select default character if none selected
+          if (!isMobileViewport() && !state.selectedId) {
+            const defaultCharId = state.data.meta && state.data.meta.defaultCharacter;
+            if (defaultCharId && resolveCharacterState(getCharacterById(defaultCharId))) {
+              state.selectedId = defaultCharId;
+            }
+          }
+
           renderAll();
         });
       }
@@ -308,18 +565,72 @@
       dom.seasonSwitcher.appendChild(btn);
     });
 
-    const activeSeasonObj = seasons.find((s) => s.id === state.activeSeason);
+    const activeSeasonObj = getSeasonObject();
+    const activeEp = getActiveEpisode();
+    const epObj = getEpisodeObject(activeEp);
     if (activeSeasonObj) {
-      dom.seasonSubtitle.textContent =
-        activeSeasonObj.subtitle || `${activeSeasonObj.label} · ${activeSeasonObj.year || ''}`;
+      const yearPart = activeSeasonObj.year ? ` (${activeSeasonObj.year})` : '';
+      const epPart = epObj ? ` · Ep ${epObj.number}: ${epObj.title}` : '';
+      dom.seasonSubtitle.textContent = `${activeSeasonObj.label}${yearPart}${epPart}`;
+    }
+  }
+
+  function renderEpisodeBar() {
+    const episodes = getSeasonEpisodes();
+    const activeEp = getActiveEpisode();
+    const minEp = episodes[0].number;
+    const maxEp = episodes[episodes.length - 1].number;
+
+    // Populate Dropdown
+    dom.episodeSelect.innerHTML = '';
+    episodes.forEach((ep) => {
+      const opt = document.createElement('option');
+      opt.value = String(ep.number);
+      opt.textContent = `Ep ${ep.number} · ${ep.title}`;
+      if (ep.number === activeEp) {
+        opt.selected = true;
+      }
+      dom.episodeSelect.appendChild(opt);
+    });
+
+    dom.epPrevBtn.disabled = activeEp <= minEp;
+    dom.epNextBtn.disabled = activeEp >= maxEp;
+
+    // Populate Individual Episode Pill Buttons
+    dom.episodePills.innerHTML = '';
+    episodes.forEach((ep) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ep-pill';
+      if (ep.number === activeEp) {
+        btn.classList.add('is-active');
+      } else if (ep.number < activeEp) {
+        btn.classList.add('is-watched');
+      }
+      btn.textContent = `E${ep.number}`;
+      btn.title = `Episode ${ep.number}: ${ep.title}`;
+      btn.setAttribute('aria-label', `Spoiler-free through Episode ${ep.number}: ${ep.title}`);
+      btn.setAttribute('aria-pressed', String(ep.number === activeEp));
+
+      btn.addEventListener('click', () => {
+        setActiveEpisode(ep.number);
+      });
+
+      dom.episodePills.appendChild(btn);
+    });
+
+    // Keep the active episode pill smoothly visible in horizontal scroll on mobile
+    const activePill = dom.episodePills.querySelector('.ep-pill.is-active');
+    if (activePill && typeof activePill.scrollIntoView === 'function') {
+      activePill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
     }
   }
 
   function renderHouseholdFilters() {
-    const seasonChars = getSeasonCharacters();
-    const counts = { all: seasonChars.length };
-    seasonChars.forEach((c) => {
-      counts[c.household] = (counts[c.household] || 0) + 1;
+    const visibleChars = getVisibleCharacters();
+    const counts = { all: visibleChars.length };
+    visibleChars.forEach((resolved) => {
+      counts[resolved.household] = (counts[resolved.household] || 0) + 1;
     });
 
     const items = [
@@ -374,14 +685,14 @@
       return;
     }
 
-    const selected = getCharacterById(state.selectedId);
-    if (!selected) {
+    const resolved = resolveCharacterState(getCharacterById(state.selectedId));
+    if (!resolved) {
       dom.networkBanner.hidden = true;
       return;
     }
 
-    const rels = getCharacterRelationships(selected.id);
-    dom.networkBannerText.innerHTML = `Highlighting <strong>${escapeHtml(selected.name)}</strong> &amp; ${rels.length} ${
+    const rels = getCharacterRelationships(resolved.character.id);
+    dom.networkBannerText.innerHTML = `Highlighting <strong>${escapeHtml(resolved.displayName)}</strong> &amp; ${rels.length} ${
       rels.length === 1 ? 'connection' : 'connections'
     }`;
     dom.networkBanner.hidden = false;
@@ -389,13 +700,19 @@
 
   function renderGrid() {
     const filtered = getFilteredCharacters();
-    const totalSeason = getSeasonCharacters().length;
+    const visibleTotal = getVisibleCharacters().length;
+    const seasonTotal = getTotalSeasonCastCount();
+    const activeEp = getActiveEpisode();
     const hhMap = getHouseholdMap();
 
+    const hiddenFutureCount = Math.max(0, seasonTotal - visibleTotal);
+    const futureSuffix =
+      hiddenFutureCount > 0 ? ` · ${hiddenFutureCount} debut later` : '';
+
     dom.characterCount.textContent =
-      filtered.length === totalSeason
-        ? `${totalSeason} Characters`
-        : `Showing ${filtered.length} of ${totalSeason} Characters`;
+      filtered.length === visibleTotal
+        ? `${visibleTotal} Characters Through Ep ${activeEp}${futureSuffix}`
+        : `Showing ${filtered.length} of ${visibleTotal} Characters (Ep ${activeEp})`;
 
     dom.characterGrid.innerHTML = '';
 
@@ -420,8 +737,9 @@
 
     const fragment = document.createDocumentFragment();
 
-    filtered.forEach((char) => {
-      const hh = hhMap[char.household];
+    filtered.forEach((resolved) => {
+      const char = resolved.character;
+      const hh = hhMap[resolved.household];
       const relCount = getCharacterRelationships(char.id).length;
       const isSelected = char.id === state.selectedId;
       const connection = connectionMap.get(char.id);
@@ -442,6 +760,20 @@
         card.classList.add('is-dimmed');
       }
 
+      // Top-left Episode Debut / Updated badge
+      if (resolved.isNewInEpisode) {
+        const epTag = document.createElement('span');
+        epTag.className = 'card-ep-tag is-new';
+        epTag.textContent = `New · Ep ${activeEp}`;
+        card.appendChild(epTag);
+      } else if (resolved.isUpdatedInEpisode) {
+        const epTag = document.createElement('span');
+        epTag.className = 'card-ep-tag is-updated';
+        epTag.textContent = `Ep ${activeEp}`;
+        card.appendChild(epTag);
+      }
+
+      // Top-right Selection / Connection ribbon
       if (isSelected) {
         const ribbon = document.createElement('span');
         ribbon.className = 'connection-ribbon';
@@ -454,16 +786,16 @@
         card.appendChild(ribbon);
       }
 
-      card.appendChild(createAvatarElement(char, hh));
+      card.appendChild(createAvatarElement(char, hh, resolved.displayName));
 
       const nameEl = document.createElement('h3');
       nameEl.className = 'card-name';
-      nameEl.textContent = char.name;
+      nameEl.textContent = resolved.displayName;
       card.appendChild(nameEl);
 
       const roleEl = document.createElement('p');
       roleEl.className = 'card-role';
-      roleEl.textContent = char.actor || char.role || '';
+      roleEl.textContent = char.actor || resolved.role || '';
       card.appendChild(roleEl);
 
       if (hh) {
@@ -502,20 +834,21 @@
       return;
     }
 
-    const char = getCharacterById(state.selectedId);
-    const entry = getSeasonEntry(char);
-    if (!char || !entry) {
+    const resolved = resolveCharacterState(getCharacterById(state.selectedId));
+    if (!resolved) {
       dom.detailContent.hidden = true;
       dom.detailPlaceholder.hidden = false;
       return;
     }
 
+    const char = resolved.character;
     const hhMap = getHouseholdMap();
-    const hh = hhMap[char.household];
+    const hh = hhMap[resolved.household];
     const rels = getCharacterRelationships(char.id);
-    const seasonObj = ((state.data.meta && state.data.meta.seasons) || []).find(
-      (s) => s.id === state.activeSeason
-    );
+    const seasonObj = getSeasonObject();
+    const activeEp = getActiveEpisode();
+    const episodes = getSeasonEpisodes();
+    const maxEp = episodes[episodes.length - 1].number;
 
     dom.detailPlaceholder.hidden = true;
     dom.detailContent.hidden = false;
@@ -524,16 +857,16 @@
     // Header
     const header = document.createElement('div');
     header.className = 'detail-header';
-    header.appendChild(createAvatarElement(char, hh, 'detail-avatar'));
+    header.appendChild(createAvatarElement(char, hh, resolved.displayName, 'detail-avatar'));
 
     const titleGroup = document.createElement('div');
     titleGroup.className = 'detail-title-group';
     titleGroup.innerHTML = `
       <div class="detail-top-row">
-        <h2 class="detail-name">${escapeHtml(char.name)}</h2>
+        <h2 class="detail-name">${escapeHtml(resolved.displayName)}</h2>
         <button type="button" class="detail-close" id="detailCloseBtn" aria-label="Close character details">&times;</button>
       </div>
-      ${char.role ? `<p class="detail-role">${escapeHtml(char.role)}</p>` : ''}
+      ${resolved.role ? `<p class="detail-role">${escapeHtml(resolved.role)}</p>` : ''}
       <div class="detail-meta-pills">
         ${
           hh
@@ -546,17 +879,73 @@
     header.appendChild(titleGroup);
     dom.detailContent.appendChild(header);
 
-    // Bio & Season Status Section
+    // Bio, Status & Progressive Episode Developments Section
     const bioSection = document.createElement('section');
     bioSection.className = 'detail-section';
-    bioSection.innerHTML = `
+
+    const seasonLabel = seasonObj ? seasonObj.label : `Season ${state.activeSeason}`;
+    const bioHeader = `
       <h3 class="detail-section-label">
-        <span>${escapeHtml(seasonObj ? seasonObj.label : `Season ${state.activeSeason}`)} Dossier</span>
-        ${seasonObj && seasonObj.year ? `<span>${escapeHtml(seasonObj.year)}</span>` : ''}
+        <span>${escapeHtml(seasonLabel)} Dossier</span>
+        <span>Through Ep ${activeEp}</span>
       </h3>
-      ${entry.status ? `<div class="status-callout">${escapeHtml(entry.status)}</div>` : ''}
-      <p class="detail-bio">${escapeHtml(entry.bio || 'No biography available for this season yet.')}</p>
+      ${resolved.status ? `<div class="status-callout">${escapeHtml(resolved.status)}</div>` : ''}
+      <p class="detail-bio">${escapeHtml(resolved.bio || 'No biography available for this season yet.')}</p>
     `;
+    bioSection.innerHTML = bioHeader;
+
+    // Progressive Episode Timeline (only shows developments <= activeEpisode)
+    if (resolved.unlockedUpdates.length > 0) {
+      const timelineHeading = document.createElement('h3');
+      timelineHeading.className = 'detail-section-label';
+      timelineHeading.style.marginTop = '16px';
+      timelineHeading.innerHTML = `
+        <span>Episode Developments</span>
+        <span>${resolved.unlockedUpdates.length} unlocked</span>
+      `;
+      bioSection.appendChild(timelineHeading);
+
+      const timeline = document.createElement('ol');
+      timeline.className = 'story-timeline';
+
+      resolved.unlockedUpdates.forEach((upd) => {
+        const epNum = Number(upd.episode) || 1;
+        const epObj = getEpisodeObject(epNum);
+        const isCurrent = epNum === activeEp;
+
+        const li = document.createElement('li');
+        li.className = 'timeline-item' + (isCurrent ? ' is-current' : '');
+        li.innerHTML = `
+          <div class="timeline-meta">
+            <span class="timeline-ep-tag">Ep ${epNum}${epObj ? ` · ${escapeHtml(epObj.title)}` : ''}</span>
+            ${isCurrent ? '<span class="timeline-latest-badge">Current Episode</span>' : ''}
+          </div>
+          <p class="timeline-text">${escapeHtml(upd.text)}</p>
+        `;
+        timeline.appendChild(li);
+      });
+
+      bioSection.appendChild(timeline);
+    }
+
+    // Subtle Spoiler-Shield notice if later episodes exist (without leaking what happens!)
+    const hasMore =
+      activeEp < maxEp &&
+      (resolved.hasFutureUpdates || hasFutureRelationshipChanges(char.id, state.activeSeason, activeEp));
+
+    if (hasMore) {
+      const shieldNote = document.createElement('div');
+      shieldNote.className = 'spoiler-shield-note';
+      shieldNote.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"></path>
+          <path d="M9.2 12.2l1.9 1.9 3.8-4.1"></path>
+        </svg>
+        <span>Later episode details are hidden. Advance the episode selector as you watch to unlock more.</span>
+      `;
+      bioSection.appendChild(shieldNote);
+    }
+
     dom.detailContent.appendChild(bioSection);
 
     // Relationships Section
@@ -577,26 +966,29 @@
     if (rels.length === 0) {
       const emptyLi = document.createElement('li');
       emptyLi.className = 'rel-note';
-      emptyLi.textContent = 'No relationships recorded for this season yet.';
+      emptyLi.textContent = 'No connections revealed through this episode yet.';
       list.appendChild(emptyLi);
     } else {
       rels.forEach((rel) => {
-        const targetChar = getCharacterById(rel.target);
-        if (!targetChar) return;
-        const targetHh = hhMap[targetChar.household];
+        const targetResolved = resolveCharacterState(getCharacterById(rel.target));
+        if (!targetResolved) return;
+        const targetChar = targetResolved.character;
+        const targetHh = hhMap[targetResolved.household];
 
         const li = document.createElement('li');
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'relationship-item';
 
-        btn.appendChild(createAvatarElement(targetChar, targetHh, 'rel-mini-avatar'));
+        btn.appendChild(
+          createAvatarElement(targetChar, targetHh, targetResolved.displayName, 'rel-mini-avatar')
+        );
 
         const body = document.createElement('div');
         body.className = 'rel-body';
         body.innerHTML = `
           <div class="rel-top">
-            <span class="rel-name">${escapeHtml(targetChar.name)}</span>
+            <span class="rel-name">${escapeHtml(targetResolved.displayName)}</span>
             <span class="rel-type">${escapeHtml(rel.type)}</span>
           </div>
           ${rel.note ? `<p class="rel-note">${escapeHtml(rel.note)}</p>` : ''}
@@ -649,11 +1041,13 @@
 
   function renderAll() {
     renderSeasonSwitcher();
+    renderEpisodeBar();
     renderHouseholdFilters();
     renderLegend();
     renderNetworkBanner();
     renderGrid();
     renderDetailPanel();
+    requestAnimationFrame(syncHeaderOffset);
   }
 
   /* ------------------------------------------------------------------------
@@ -680,8 +1074,7 @@
   }
 
   function jumpToCharacter(id) {
-    // If the target character is hidden by the active household/search filter, clear filters so it's visible on the grid
-    const visible = getFilteredCharacters().some((c) => c.id === id);
+    const visible = getFilteredCharacters().some((r) => r.character.id === id);
     if (!visible) {
       state.activeHousehold = 'all';
       state.searchQuery = '';
@@ -692,7 +1085,6 @@
 
     selectCharacter(id, { toggleIfSame: false, openDrawer: true });
 
-    // Scroll the newly selected card gently into view on desktop
     if (!isMobileViewport()) {
       const card = dom.characterGrid.querySelector(`.character-card[data-id="${CSS.escape(id)}"]`);
       if (card) {
@@ -713,7 +1105,6 @@
     if (!isMobileViewport()) return;
     state.sheetOpen = true;
     dom.sheetBackdrop.hidden = false;
-    // Allow layout frame so CSS opacity transition runs smoothly
     requestAnimationFrame(() => {
       dom.sheetBackdrop.classList.add('is-visible');
       dom.detailPanel.classList.add('is-open');
@@ -737,6 +1128,18 @@
      Global Event Wiring
      ------------------------------------------------------------------------ */
   function bindEvents() {
+    dom.episodeSelect.addEventListener('change', (event) => {
+      setActiveEpisode(Number(event.target.value));
+    });
+
+    dom.epPrevBtn.addEventListener('click', () => {
+      setActiveEpisode(getActiveEpisode() - 1);
+    });
+
+    dom.epNextBtn.addEventListener('click', () => {
+      setActiveEpisode(getActiveEpisode() + 1);
+    });
+
     dom.searchInput.addEventListener('input', (event) => {
       state.searchQuery = event.target.value;
       dom.searchClear.hidden = state.searchQuery.length === 0;
@@ -764,7 +1167,7 @@
     dom.reopenDetailBtn.addEventListener('click', openSheet);
     dom.sheetBackdrop.addEventListener('click', closeSheet);
 
-    // Swipe-down gesture on iOS bottom sheet handle bar for native-like dismissal
+    // Swipe-down gesture on iOS bottom sheet handle bar
     if (dom.sheetHandleBar) {
       let touchStartY = null;
       dom.sheetHandleBar.addEventListener(
@@ -796,10 +1199,9 @@
           const natural = getNaturalView();
           state.viewOverride = targetView === natural ? null : targetView;
           applyViewportLayout();
-          // Ensure split-view (iPad/Laptop) has a character displayed if nothing is selected
           if (targetView !== 'ios' && !state.selectedId && state.data) {
             const defaultCharId = state.data.meta && state.data.meta.defaultCharacter;
-            if (defaultCharId && getSeasonEntry(getCharacterById(defaultCharId))) {
+            if (defaultCharId && resolveCharacterState(getCharacterById(defaultCharId))) {
               selectCharacter(defaultCharId, { toggleIfSame: false, openDrawer: false });
             }
           }
@@ -808,9 +1210,16 @@
     }
 
     document.addEventListener('keydown', (event) => {
-      if (event.key === '/' && document.activeElement !== dom.searchInput) {
+      const tag = document.activeElement ? document.activeElement.tagName : '';
+      const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+
+      if (event.key === '/' && !isTyping) {
         event.preventDefault();
         dom.searchInput.focus();
+      } else if (event.key === '[' && !isTyping) {
+        setActiveEpisode(getActiveEpisode() - 1);
+      } else if (event.key === ']' && !isTyping) {
+        setActiveEpisode(getActiveEpisode() + 1);
       } else if (event.key === 'Escape') {
         if (state.sheetOpen) {
           closeSheet();
@@ -834,12 +1243,27 @@
 
     try {
       state.data = await loadData();
-      state.activeSeason = (state.data.meta && state.data.meta.defaultSeason) || '1';
+      const saved = loadSavedProgress();
 
-      // Pre-select the default character (Marian) on desktop so the sticky dossier is populated immediately,
-      // while leaving mobile uncluttered on initial load so users see the full portrait grid first.
+      const defaultSeason = (state.data.meta && state.data.meta.defaultSeason) || '1';
+      if (
+        saved &&
+        saved.activeSeason &&
+        getSeasonObject(saved.activeSeason) &&
+        isSeasonAvailable(getSeasonObject(saved.activeSeason))
+      ) {
+        state.activeSeason = String(saved.activeSeason);
+      } else {
+        state.activeSeason = String(defaultSeason);
+      }
+
+      if (saved && saved.episodeBySeason && typeof saved.episodeBySeason === 'object') {
+        state.episodeBySeason = { ...saved.episodeBySeason };
+      }
+
+      // Pre-select default character on desktop so the sticky dossier is populated immediately
       const defaultCharId = state.data.meta && state.data.meta.defaultCharacter;
-      if (!isMobileViewport() && defaultCharId && getSeasonEntry(getCharacterById(defaultCharId))) {
+      if (!isMobileViewport() && defaultCharId && resolveCharacterState(getCharacterById(defaultCharId))) {
         state.selectedId = defaultCharId;
       }
 

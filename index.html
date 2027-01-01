@@ -69,6 +69,35 @@
         </div>
       </div>
 
+      <!-- Episode Progress Bar (Spoiler-Free Shield) -->
+      <div class="episode-bar" id="episodeBar" aria-label="Episode spoiler shield">
+        <div class="episode-bar-top">
+          <div class="episode-shield-label">
+            <svg class="shield-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"></path>
+              <path d="M9.2 12.2l1.9 1.9 3.8-4.1"></path>
+            </svg>
+            <span class="shield-text">Spoiler-Free Through</span>
+          </div>
+
+          <div class="episode-dropdown-group">
+            <button type="button" class="ep-step-btn" id="epPrevBtn" aria-label="Previous episode" title="Previous episode">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <select id="episodeSelect" class="episode-select" aria-label="Select watched episode"></select>
+            <button type="button" class="ep-step-btn" id="epNextBtn" aria-label="Next episode" title="Next episode">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="episode-pills" id="episodePills" role="group" aria-label="Jump to episode"></div>
+      </div>
+
       <!-- Search + Household Filter Controls -->
       <div class="controls-bar">
         <div class="search-wrap">
