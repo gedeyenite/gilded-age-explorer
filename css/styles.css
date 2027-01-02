@@ -234,25 +234,35 @@ button {
 .season-switcher {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   padding: 4px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
   background: var(--bg-inset);
   border: 1px solid var(--gold-border);
   border-radius: var(--radius-pill);
 }
 
+.season-switcher::-webkit-scrollbar {
+  display: none;
+}
+
 .season-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 13px;
-  min-height: 34px;
+  justify-content: center;
+  gap: 5px;
+  flex: 0 0 auto;
+  padding: 5px 11px;
+  min-height: 32px;
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--text-secondary);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 500;
+  white-space: nowrap;
   transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
@@ -1525,8 +1535,13 @@ body[data-preview-frame="ios"] .header-inner {
 }
 
 body[data-preview-frame="ios"] .header-controls {
-  justify-content: space-between;
-  gap: 6px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+}
+
+body[data-preview-frame="ios"] .view-switcher {
+  align-self: flex-start;
 }
 
 body[data-preview-frame="ios"] .view-btn {
@@ -1534,9 +1549,15 @@ body[data-preview-frame="ios"] .view-btn {
   font-size: 0.72rem;
 }
 
+body[data-preview-frame="ios"] .season-switcher {
+  width: 100%;
+  justify-content: space-between;
+}
+
 body[data-preview-frame="ios"] .season-btn {
-  padding: 5px 9px;
-  font-size: 0.74rem;
+  flex: 1 1 0;
+  padding: 5px 6px;
+  font-size: 0.73rem;
 }
 
 body[data-preview-frame="ios"] .episode-bar-top {
